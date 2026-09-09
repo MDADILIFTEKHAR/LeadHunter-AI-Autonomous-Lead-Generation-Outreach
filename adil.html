@@ -1,0 +1,2334 @@
+
+leadhunter-ai-guide.html
+
+100%
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeadHunter AI — Complete Execution Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080C18;
+    --surface: #0F1629;
+    --surface-2: #162040;
+    --border: #1E2D50;
+    --border-light: #243660;
+    --accent: #4F8EF7;
+    --accent-glow: rgba(79,142,247,0.15);
+    --cyan: #22D8D8;
+    --cyan-dim: rgba(34,216,216,0.08);
+    --gold: #F0B429;
+    --gold-dim: rgba(240,180,41,0.1);
+    --hot: #F87171;
+    --warm: #FB923C;
+    --green: #34D399;
+    --green-dim: rgba(52,211,153,0.1);
+    --red-dim: rgba(248,113,113,0.1);
+    --text: #E8EEFF;
+    --text-2: #8B9CC8;
+    --text-3: #4A5A8A;
+    --code-bg: #060A14;
+    --code-border: #1A2540;
+    --prompt-bg: #060D1F;
+    --prompt-border: #1B3060;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 260px;
+    height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 100;
+    padding: 28px 0;
+  }
+
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 2px; }
+
+  .sidebar-logo {
+    padding: 0 24px 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .sidebar-logo .logo-mark {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sidebar-logo .logo-mark::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  .sidebar-logo p {
+    font-size: 11px;
+    color: var(--text-3);
+    margin-top: 4px;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-group {
+    padding: 8px 0;
+  }
+
+  .nav-group-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    padding: 4px 24px 8px;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 24px;
+    font-size: 13px;
+    color: var(--text-2);
+    text-decoration: none;
+    transition: all 0.2s;
+    border-left: 2px solid transparent;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .nav-link:hover {
+    color: var(--text);
+    background: var(--accent-glow);
+    border-left-color: var(--accent);
+  }
+
+  .nav-link .step-num {
+    width: 20px; height: 20px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--text-3);
+  }
+
+  /* ── MAIN ── */
+  .main {
+    margin-left: 260px;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 72px 64px 56px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -80px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-glow);
+    border: 1px solid rgba(79,142,247,0.3);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-family: 'Space Grotesk', sans-serif;
+    margin-bottom: 24px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #E8EEFF 0%, #8B9CC8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, #4F8EF7 0%, #22D8D8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--text-2);
+    max-width: 620px;
+    line-height: 1.65;
+    margin-bottom: 36px;
+  }
+
+  /* ── PIPELINE FLOW ── */
+  .pipeline-flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    align-items: center;
+  }
+
+  .pipeline-node {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .p-node {
+    background: var(--surface-2);
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+
+  .p-arrow {
+    color: var(--text-3);
+    font-size: 14px;
+    padding: 0 8px;
+  }
+
+  /* ── CONTENT ── */
+  .content {
+    padding: 0 64px 80px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    padding-top: 64px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .section-icon.blue { background: var(--accent-glow); border: 1px solid rgba(79,142,247,0.25); }
+  .section-icon.cyan { background: var(--cyan-dim); border: 1px solid rgba(34,216,216,0.2); }
+  .section-icon.gold { background: var(--gold-dim); border: 1px solid rgba(240,180,41,0.2); }
+  .section-icon.green { background: var(--green-dim); border: 1px solid rgba(52,211,153,0.2); }
+  .section-icon.red { background: var(--red-dim); border: 1px solid rgba(248,113,113,0.2); }
+
+  .section-meta { flex: 1; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    font-family: 'Space Grotesk', sans-serif;
+    margin-bottom: 6px;
+  }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  /* ── STEP CARD ── */
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .step-card:hover { border-color: var(--border-light); }
+
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .step-number {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--accent) 0%, #22D8D8 100%);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .step-number.presetup {
+    background: linear-gradient(135deg, #F0B429 0%, #F87171 100%);
+  }
+
+  .step-number.robustness {
+    background: linear-gradient(135deg, #34D399 0%, #4F8EF7 100%);
+  }
+
+  .step-number.optional {
+    background: linear-gradient(135deg, #A78BFA 0%, #F87171 100%);
+  }
+
+  .step-title {
+    flex: 1;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .step-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: 0.04em;
+  }
+
+  .badge-hot { background: rgba(248,113,113,0.12); color: var(--hot); border: 1px solid rgba(248,113,113,0.25); }
+  .badge-warm { background: rgba(251,146,60,0.12); color: var(--warm); border: 1px solid rgba(251,146,60,0.25); }
+  .badge-info { background: var(--accent-glow); color: var(--accent); border: 1px solid rgba(79,142,247,0.25); }
+  .badge-setup { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(240,180,41,0.25); }
+  .badge-optional { background: rgba(167,139,250,0.1); color: #A78BFA; border: 1px solid rgba(167,139,250,0.25); }
+
+  .step-body {
+    padding: 24px;
+  }
+
+  .explanation {
+    color: var(--text-2);
+    font-size: 14px;
+    line-height: 1.75;
+    margin-bottom: 20px;
+  }
+
+  .explanation strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .explanation .highlight {
+    color: var(--cyan);
+    font-weight: 500;
+  }
+
+  /* ── INFO BOXES ── */
+  .info-box {
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .info-box.warning {
+    background: rgba(240,180,41,0.06);
+    border: 1px solid rgba(240,180,41,0.2);
+    color: #D4A017;
+  }
+
+  .info-box.tip {
+    background: var(--green-dim);
+    border: 1px solid rgba(52,211,153,0.2);
+    color: #34D399;
+  }
+
+  .info-box.note {
+    background: var(--accent-glow);
+    border: 1px solid rgba(79,142,247,0.2);
+    color: var(--accent);
+  }
+
+  .info-box .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  .info-box .text { color: var(--text-2); }
+  .info-box .text strong { color: var(--text); }
+
+  /* ── PROMPT BLOCK ── */
+  .prompt-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    font-family: 'Space Grotesk', sans-serif;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .prompt-label::before {
+    content: '';
+    width: 3px; height: 14px;
+    background: linear-gradient(180deg, var(--accent) 0%, var(--cyan) 100%);
+    border-radius: 2px;
+  }
+
+  .prompt-block {
+    background: var(--prompt-bg);
+    border: 1px solid var(--prompt-border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 20px;
+  }
+
+  .prompt-block-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--code-border);
+    background: rgba(255,255,255,0.02);
+  }
+
+  .prompt-block-header span {
+    font-size: 11px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    color: var(--text-3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .copy-btn {
+    background: rgba(79,142,247,0.12);
+    border: 1px solid rgba(79,142,247,0.25);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+
+  .copy-btn:hover { background: rgba(79,142,247,0.2); }
+
+  .prompt-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: #C9D8F0;
+    padding: 20px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--cyan);
+    margin: 12px 0;
+    overflow-x: auto;
+  }
+
+  /* ── FIELDS LIST ── */
+  .fields-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 8px;
+    margin: 16px 0;
+  }
+
+  .field-pill {
+    background: var(--surface-2);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--cyan);
+  }
+
+  /* ── SCORE TABLE ── */
+  .score-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 16px 0;
+  }
+
+  .score-table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .score-table td {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    vertical-align: top;
+  }
+
+  .score-table td:first-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--cyan);
+  }
+
+  .score-table td .pts {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  /* ── TIER CARDS ── */
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .tier-card {
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .tier-card.hot { background: rgba(248,113,113,0.06); border: 1px solid rgba(248,113,113,0.2); }
+  .tier-card.warm { background: rgba(251,146,60,0.06); border: 1px solid rgba(251,146,60,0.2); }
+  .tier-card.low { background: rgba(75,85,99,0.15); border: 1px solid rgba(75,85,99,0.3); }
+
+  .tier-card .tier-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .tier-card.hot .tier-name { color: var(--hot); }
+  .tier-card.warm .tier-name { color: var(--warm); }
+  .tier-card.low .tier-name { color: var(--text-3); }
+
+  .tier-card .tier-range {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-2);
+    margin-bottom: 8px;
+  }
+
+  .tier-card .tier-desc {
+    font-size: 12px;
+    color: var(--text-3);
+  }
+
+  /* ── STATUS FLOW ── */
+  .status-flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0;
+    align-items: center;
+  }
+
+  .status-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-light);
+    color: var(--text-2);
+  }
+
+  .status-pill.active {
+    background: var(--accent-glow);
+    border-color: rgba(79,142,247,0.3);
+    color: var(--accent);
+  }
+
+  .status-arrow {
+    color: var(--text-3);
+    font-size: 12px;
+  }
+
+  /* ── ENV BLOCK ── */
+  .env-block {
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 16px 0;
+  }
+
+  .env-block-header {
+    padding: 10px 16px;
+    background: rgba(255,255,255,0.02);
+    border-bottom: 1px solid var(--code-border);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    color: var(--text-3);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .env-line {
+    display: flex;
+    gap: 0;
+    padding: 6px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+  }
+
+  .env-line:last-child { border-bottom: none; }
+
+  .env-key { color: #79C0FF; }
+  .env-eq { color: var(--text-3); padding: 0 2px; }
+  .env-val { color: #A5D6FF; }
+  .env-comment { color: #3D5475; margin-left: 8px; font-size: 11px; }
+
+  /* ── FILE TREE ── */
+  .file-tree {
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 12px;
+    padding: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 2;
+    margin: 16px 0;
+  }
+
+  .tree-dir { color: #79C0FF; }
+  .tree-file { color: #E6EDF3; }
+  .tree-comment { color: #3D5475; margin-left: 4px; }
+  .tree-indent { padding-left: 20px; }
+
+  /* ── ERROR TABLE ── */
+  .error-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; }
+  .error-table th {
+    text-align: left; padding: 10px 14px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3);
+  }
+  .error-table td { padding: 10px 14px; border: 1px solid var(--border); color: var(--text-2); font-size: 13px; }
+  .error-table td:first-child { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--hot); }
+  .error-table td:nth-child(2) { color: var(--text-3); }
+  .error-table td:last-child { color: var(--green); font-size: 12.5px; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-light), transparent);
+    margin: 48px 0;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-3);
+  }
+
+  .footer-stack {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tech-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-light);
+    border-radius: 100px;
+    color: var(--text-3);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .hero, .content, .footer { padding-left: 24px; padding-right: 24px; }
+    .tier-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">LeadHunter AI</div>
+    <p>Complete Execution Guide</p>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Pre-Setup</div>
+    <a href="#presetup" class="nav-link"><span class="step-num">0</span> API Keys & Folder</a>
+    <a href="#env" class="nav-link"><span class="step-num">0</span> .env Configuration</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Core Pipeline</div>
+    <a href="#prompt1" class="nav-link"><span class="step-num">1</span> Project Foundation</a>
+    <a href="#prompt2" class="nav-link"><span class="step-num">2</span> Business Discovery</a>
+    <a href="#prompt3" class="nav-link"><span class="step-num">3</span> Dedup & Normalize</a>
+    <a href="#prompt4" class="nav-link"><span class="step-num">4</span> Website Checker</a>
+    <a href="#prompt5" class="nav-link"><span class="step-num">5</span> Lead Scoring</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">AI & Demo</div>
+    <a href="#prompt6" class="nav-link"><span class="step-num">6</span> AI Personalization</a>
+    <a href="#prompt7" class="nav-link"><span class="step-num">7</span> Demo URL Generator</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">CRM & Approval</div>
+    <a href="#google-cloud" class="nav-link"><span class="step-num">★</span> Google Cloud Setup</a>
+    <a href="#prompt8" class="nav-link"><span class="step-num">8</span> Google Sheets Log</a>
+    <a href="#prompt9" class="nav-link"><span class="step-num">9</span> Approval System</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Live Outreach</div>
+    <a href="#prompt10" class="nav-link"><span class="step-num">10</span> Email & WhatsApp</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Robustness</div>
+    <a href="#prompt11" class="nav-link"><span class="step-num">11</span> Error Recovery</a>
+    <a href="#prompt12" class="nav-link"><span class="step-num">12</span> Master Orchestrator</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Infrastructure</div>
+    <a href="#demo-public" class="nav-link"><span class="step-num">★</span> Public Demo Links</a>
+    <a href="#dashboard" class="nav-link"><span class="step-num">★</span> Web Dashboard</a>
+    <a href="#prompt13" class="nav-link"><span class="step-num">13</span> Follow-up Engine</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Reference</div>
+    <a href="#file-structure" class="nav-link"><span class="step-num">★</span> File Structure</a>
+    <a href="#errors" class="nav-link"><span class="step-num">★</span> Common Errors</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Complete Execution Guide · v1.0</div>
+    <h1>LeadHunter <span>AI</span></h1>
+    <p class="hero-desc">
+      An autonomous lead-generation agent that discovers local businesses, qualifies them, scores their web presence, 
+      generates personalized outreach with live demo pages, and dispatches emails and WhatsApp messages — with a human approval gate at every send.
+    </p>
+
+    <div class="pipeline-flow">
+      <div class="pipeline-node">
+        <div class="p-node">Discovery</div><div class="p-arrow">→</div>
+      </div>
+      <div class="pipeline-node">
+        <div class="p-node">Normalize</div><div class="p-arrow">→</div>
+      </div>
+      <div class="pipeline-node">
+        <div class="p-node">Website Check</div><div class="p-arrow">→</div>
+      </div>
+      <div class="pipeline-node">
+        <div class="p-node">Score & Qualify</div><div class="p-arrow">→</div>
+      </div>
+      <div class="pipeline-node">
+        <div class="p-node">AI Personalize</div><div class="p-arrow">→</div>
+      </div>
+      <div class="pipeline-node">
+        <div class="p-node">Demo Page</div><div class="p-arrow">→</div>
+      </div>
+      <div class="pipeline-node">
+        <div class="p-node">Human Approval</div><div class="p-arrow">→</div>
+      </div>
+      <div class="pipeline-node">
+        <div class="p-node">Outreach</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ═══════════════════ PRE-SETUP ═══════════════════ -->
+    <div class="section" id="presetup">
+      <div class="section-header">
+        <div class="section-icon gold">🔑</div>
+        <div class="section-meta">
+          <div class="section-label">Pre-Setup — Do These Before Any Code</div>
+          <div class="section-title">API Keys & Project Folder</div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head">
+          <div class="step-number presetup">01</div>
+          <div class="step-title">Gather Your API Keys</div>
+          <span class="step-badge badge-setup">Required First</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            Nothing in this system will run without your API keys in place. Collect all four before writing any code. 
+            Your <strong>.env file depends on every one of these</strong>, and each key unlocks a different stage of the pipeline.
+          </p>
+
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Where to Get It</th>
+                <th>When You Need It</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>SERPAPI_KEY</td>
+                <td>serpapi.com — 100 free searches/month for testing</td>
+                <td>From the very first run</td>
+              </tr>
+              <tr>
+                <td>GOOGLE_SHEETS_CREDS</td>
+                <td>console.cloud.google.com — Service Account JSON</td>
+                <td>Before Prompt 8 (CRM logging)</td>
+              </tr>
+              <tr>
+                <td>GMAIL_APP_PASSWORD</td>
+                <td>myaccount.google.com → Security → App Passwords (16-character code, NOT your regular password)</td>
+                <td>Before Prompt 10 (email sending)</td>
+              </tr>
+              <tr>
+                <td>WHATSAPP_TOKEN</td>
+                <td>Meta Business Manager → WhatsApp Cloud API</td>
+                <td>Before Prompt 10 (WhatsApp sending)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head">
+          <div class="step-number presetup">02</div>
+          <div class="step-title">Create Your Project Folder</div>
+          <span class="step-badge badge-setup">One Time</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            Open your terminal, navigate to wherever you want to work (e.g. Desktop), and create a folder named <strong>leadhunter-ai</strong>. 
+            Navigate into it. Every file the system generates will live here.
+          </p>
+          <div class="code-block">mkdir leadhunter-ai
+cd leadhunter-ai</div>
+        </div>
+      </div>
+
+      <div class="step-card" id="env">
+        <div class="step-head">
+          <div class="step-number presetup">03</div>
+          <div class="step-title">Create the .env File</div>
+          <span class="step-badge badge-setup">Required</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            Create a plain text file named <strong>.env</strong> (no extension) inside your project folder. 
+            This file holds all your secret keys. Fill in your real values. <strong>Never upload this file to GitHub or share it anywhere.</strong>
+          </p>
+
+          <div class="env-block">
+            <div class="env-block-header">.env — fill in your real values</div>
+            <div class="env-line"><span class="env-key">ANTHROPIC_API_KEY</span><span class="env-eq">=</span><span class="env-val">sk-ant-your-key-here</span></div>
+            <div class="env-line"><span class="env-key">SERPAPI_KEY</span><span class="env-eq">=</span><span class="env-val">your-serpapi-key</span></div>
+            <div class="env-line"><span class="env-key">GOOGLE_SHEET_ID</span><span class="env-eq">=</span><span class="env-val">your-sheet-id-from-url</span></div>
+            <div class="env-line"><span class="env-key">GOOGLE_CREDS_PATH</span><span class="env-eq">=</span><span class="env-val">./google_creds.json</span></div>
+            <div class="env-line"><span class="env-key">SENDER_EMAIL</span><span class="env-eq">=</span><span class="env-val">your-gmail@gmail.com</span></div>
+            <div class="env-line"><span class="env-key">SENDER_NAME</span><span class="env-eq">=</span><span class="env-val">Your Name or Studio Name</span></div>
+            <div class="env-line"><span class="env-key">GMAIL_APP_PASSWORD</span><span class="env-eq">=</span><span class="env-val">xxxx xxxx xxxx xxxx</span><span class="env-comment">← 16-char App Password, not your Gmail login</span></div>
+            <div class="env-line"><span class="env-key">DEMO_BASE_URL</span><span class="env-eq">=</span><span class="env-val">https://yourdomain.com/preview</span><span class="env-comment">← update after setting up tunnel</span></div>
+            <div class="env-line"><span class="env-key">DRY_RUN</span><span class="env-eq">=</span><span class="env-val">true</span><span class="env-comment">← keep true until you're ready to send real messages</span></div>
+            <div class="env-line"><span class="env-key">MAX_LEADS</span><span class="env-eq">=</span><span class="env-val">10</span></div>
+          </div>
+
+          <div class="info-box warning">
+            <span class="icon">⚠️</span>
+            <div class="text">Keep <strong>DRY_RUN=true</strong> always until you reach Prompt 10 and are genuinely ready to contact real businesses. This is your safety net against accidental mass messaging.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════════════ CORE PIPELINE ═══════════════════ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon blue">⚙️</div>
+        <div class="section-meta">
+          <div class="section-label">Core Pipeline — Prompts 1 to 5</div>
+          <div class="section-title">Discovery, Deduplication, Website Checking & Scoring</div>
+        </div>
+      </div>
+
+      <div class="info-box note">
+        <span class="icon">📌</span>
+        <div class="text"><strong>Rule: One prompt at a time.</strong> Wait for the system to finish each prompt completely before running the next one. Start with 5 leads. Never jump to 50+ until every step works cleanly.</div>
+      </div>
+
+      <!-- PROMPT 1 -->
+      <div class="step-card" id="prompt1">
+        <div class="step-head">
+          <div class="step-number">1</div>
+          <div class="step-title">Project Foundation</div>
+          <span class="step-badge badge-info">Run First</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            This creates the entire project skeleton. It sets up <strong>main.py</strong> as the entry point, 
+            <strong>config.py</strong> to read your .env file, <strong>database.py</strong> to create a local SQLite database, 
+            <strong>models.py</strong> which defines what a "lead" looks like as data, and <strong>utils/logger.py</strong> 
+            which writes logs to both your terminal and a file for debugging.
+          </p>
+          <p class="explanation">
+            The most important thing this step does is define the <span class="highlight">Lead model</span> with all its fields and statuses. 
+            Every lead moves through these stages like a pipeline:
+          </p>
+          <div class="status-flow">
+            <span class="status-pill active">DISCOVERED</span><span class="status-arrow">→</span>
+            <span class="status-pill">ENRICHED</span><span class="status-arrow">→</span>
+            <span class="status-pill">VERIFIED</span><span class="status-arrow">→</span>
+            <span class="status-pill">QUALIFIED</span><span class="status-arrow">→</span>
+            <span class="status-pill">SCORED</span><span class="status-arrow">→</span>
+            <span class="status-pill">PERSONALIZED</span><span class="status-arrow">→</span>
+            <span class="status-pill">DEMO_READY</span><span class="status-arrow">→</span>
+            <span class="status-pill">PENDING_APPROVAL</span><span class="status-arrow">→</span>
+            <span class="status-pill">SENT</span>
+          </div>
+          <p class="explanation">
+            The <strong>lead_id</strong> is a deterministic hash of business name + city + phone. This means if you search for 
+            the same business twice, it will never create a duplicate record.
+          </p>
+          <div class="info-box tip">
+            <span class="icon">✅</span>
+            <div class="text">Do not move to Prompt 2 until the system confirms SQLite is working.</div>
+          </div>
+
+          <div class="prompt-label">Paste This Prompt</div>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span>Prompt 1 — Project Foundation</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+            <div class="prompt-text">Create a Python project called LeadHunter AI in the current folder.
+
+Set up this structure:
+- main.py (entry point)
+- config.py (loads all settings from .env using python-dotenv)
+- database.py (SQLite setup with a leads table)
+- models.py (Lead dataclass with all status fields)
+- utils/logger.py (structured logging to file + console)
+- requirements.txt
+
+The Lead model must have these fields:
+lead_id, business_name, category, city, phone, address,
+website_url, website_status, email, instagram, facebook,
+lead_score, lead_tier, qualification_reason, demo_url,
+demo_status, email_message, whatsapp_message,
+approval_status, email_status, whatsapp_status,
+source_url, raw_data, status, created_at, updated_at, error_log
+
+Lead status values: DISCOVERED, ENRICHED, VERIFIED, QUALIFIED,
+SCORED, PERSONALIZED, DEMO_READY, PENDING_APPROVAL, SENT, FAILED
+
+The lead_id must be a deterministic hash based on business_name + city + phone
+so running the same search twice never creates duplicates.
+
+Install required packages. After setup, show me what files were created
+and run a quick test to confirm SQLite is working.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPT 2 -->
+      <div class="step-card" id="prompt2">
+        <div class="step-head">
+          <div class="step-number">2</div>
+          <div class="step-title">SerpAPI Business Discovery</div>
+          <span class="step-badge badge-info">Core</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            This adds the discovery module that actually searches for businesses. It calls SerpAPI's Google Maps endpoint 
+            with a city, business type, and number of results. It pulls out <strong>business name, phone, address, website, ratings, 
+            and review count</strong>. Each result gets saved to SQLite with status DISCOVERED.
+          </p>
+          <p class="explanation">
+            The duplicate check happens here too — if a lead_id already exists in the database it gets skipped automatically. 
+            HTTP 429 (rate limit) errors are handled by stopping immediately with a clear error message.
+          </p>
+          <div class="info-box warning">
+            <span class="icon">⚠️</span>
+            <div class="text">Test with <strong>city = Vadodara, business_type = restaurants, max_results = 5</strong> before continuing. Confirm you see 5 leads in SQLite. Do not add anything else yet.</div>
+          </div>
+
+          <div class="prompt-label">Paste This Prompt</div>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span>Prompt 2 — SerpAPI Business Discovery</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+            <div class="prompt-text">Add a discovery module to LeadHunter AI.
+
+Create discovery/serpapi_search.py that:
+- Accepts city, business_type, max_results (default 10)
+- Calls the SerpAPI Google Maps endpoint
+- Extracts: business_name, category, phone, address, website,
+  rating, review_count, google_maps_url, source_url
+- Saves each business to SQLite with status DISCOVERED
+- Skips businesses already in the database (uses lead_id check)
+- Handles HTTP 429 by stopping immediately and printing a clear error
+- Handles API key errors, timeouts, and empty results gracefully
+- Logs every discovery to the log file
+
+Use the SERPAPI_KEY from config. Add serpapi to requirements.txt.
+
+After implementing, test it with:
+  city = "Vadodara"
+  business_type = "restaurants"
+  max_results = 5
+
+Show me the raw output and the leads saved to SQLite.
+Do not add website checking or messaging yet.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPT 3 -->
+      <div class="step-card" id="prompt3">
+        <div class="step-head">
+          <div class="step-number">3</div>
+          <div class="step-title">Deduplication + Normalization</div>
+          <span class="step-badge badge-info">Core</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            This adds two things. First, <strong>normalization</strong> — it cleans up messy data by making business names lowercase, 
+            removing words like "Pvt Ltd", stripping +91 from phone numbers (so you always have clean 10-digit numbers), 
+            and removing www from website URLs. This is necessary because the same business might appear slightly differently across two searches.
+          </p>
+          <p class="explanation">
+            Second, <strong>deduplication</strong> — it compares new leads against existing ones using name similarity, phone match, 
+            and website domain. If two records are the same business, one gets marked DUPLICATE. Importantly, if the same brand 
+            has two different branches at different addresses, <span class="highlight">both are kept</span> (same name, different address = separate leads).
+          </p>
+          <p class="explanation">
+            Each lead also gets a <strong>quality score from 0 to 100</strong> based on what data is available:
+          </p>
+          <table class="score-table">
+            <thead><tr><th>Signal</th><th>Points</th></tr></thead>
+            <tbody>
+              <tr><td>Has phone number</td><td><span class="pts">+20</span></td></tr>
+              <tr><td>Has website URL</td><td><span class="pts">+20</span></td></tr>
+              <tr><td>Has address</td><td><span class="pts">+20</span></td></tr>
+              <tr><td>Has email</td><td><span class="pts">+15</span></td></tr>
+              <tr><td>Has 10+ reviews</td><td><span class="pts">+15</span></td></tr>
+              <tr><td>Has rating</td><td><span class="pts">+10</span></td></tr>
+            </tbody>
+          </table>
+
+          <div class="prompt-label">Paste This Prompt</div>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span>Prompt 3 — Deduplication + Normalization</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+            <div class="prompt-text">Add a normalization and deduplication module to LeadHunter AI.
+
+Create processing/normalize.py that:
+- Normalizes business names (lowercase, remove Ltd/Pvt/Pvt.Ltd/&, strip whitespace)
+- Normalizes phone numbers (strip spaces, dashes, +91 prefix, keep 10 digits)
+- Normalizes website URLs (lowercase, remove www, remove trailing slash)
+- Normalizes addresses (lowercase, strip extra spaces)
+
+Create processing/deduplicate.py that:
+- Compares newly discovered leads against existing database records
+- Detects duplicates using: normalized name similarity, phone match, website domain match
+- Does NOT merge different branches (same name, different address = keep both)
+- Marks confirmed duplicates with status DUPLICATE in the database
+- Logs every duplicate detected with the reason
+
+Add a quality_score to each lead (0–100) based on:
+- Has phone number: +20
+- Has website URL: +20
+- Has address: +20
+- Has rating: +10
+- Has email: +15
+- Has 10+ reviews: +15
+
+After implementing, run it on the 5 Vadodara restaurant leads and
+show me the deduplication results and quality scores.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPT 4 -->
+      <div class="step-card" id="prompt4">
+        <div class="step-head">
+          <div class="step-number">4</div>
+          <div class="step-title">Website Checker</div>
+          <span class="step-badge badge-info">Core</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            For every lead with status DISCOVERED, this makes an HTTP request to their website and classifies it into one of five categories:
+          </p>
+          <table class="score-table">
+            <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td>VALID_WEBSITE</td><td>Site loads and matches the business</td></tr>
+              <tr><td>BROKEN_WEBSITE</td><td>URL exists but the page fails to load</td></tr>
+              <tr><td>NO_WEBSITE</td><td>No URL was found at all</td></tr>
+              <tr><td>SOCIAL_ONLY</td><td>Only a Facebook or Instagram page, no real website</td></tr>
+              <tr><td>DIRECTORY_ONLY</td><td>Only listed on Justdial or Sulekha, no own website</td></tr>
+            </tbody>
+          </table>
+          <p class="explanation">
+            The system <strong>never counts Facebook, Instagram, Zomato, or Swiggy as a real website</strong>. 
+            If a business has no website field at all, it runs a secondary SerpAPI search to try to find one. 
+            There is a 1-second delay between each check to avoid getting blocked. After running this, 
+            each lead's website_status is updated and status becomes VERIFIED.
+          </p>
+
+          <div class="prompt-label">Paste This Prompt</div>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span>Prompt 4 — Website Checker</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+            <div class="prompt-text">Add a website verification module to LeadHunter AI.
+
+Create processing/website_checker.py that:
+- For each lead with status DISCOVERED or ENRICHED, checks their website
+- Makes an HTTP GET request with a 10-second timeout using httpx
+- Classifies the result as one of:
+  VALID_WEBSITE, BROKEN_WEBSITE, NO_WEBSITE,
+  SOCIAL_ONLY, DIRECTORY_ONLY, DOMAIN_ONLY, UNKNOWN
+- SOCIAL_ONLY = only Facebook/Instagram/Justdial/Zomato found, no real website
+- DIRECTORY_ONLY = only listed on Sulekha/Justdial/IndiaMart, no own website
+- VALID_WEBSITE = site loads, appears to match the business
+- Checks page title and visible content to confirm it matches the business name
+- Handles redirects, SSL errors, DNS failures, 403/404 errors, timeouts
+- For businesses with no website field, does a secondary SerpAPI search:
+  query = "{business_name} {city} official website"
+  and checks if it finds a real website (not social/directory)
+- Never classifies Facebook, Instagram, Justdial, Zomato, Swiggy as a "website"
+- Updates the lead record with website_status and updates status to VERIFIED
+- Adds 1-second delay between each check to avoid 429 errors
+
+Add httpx to requirements.txt. Process only 5 leads at a time with a delay.
+Test on the Vadodara restaurant leads and show me the website_status for each.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPT 5 -->
+      <div class="step-card" id="prompt5">
+        <div class="step-head">
+          <div class="step-number">5</div>
+          <div class="step-title">Lead Scoring & Qualification</div>
+          <span class="step-badge badge-hot">HOT / WARM / LOW</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            This only processes leads with status VERIFIED. It assigns a score based on multiple signals 
+            and assigns each lead a <strong>tier</strong> that determines whether they move forward in the pipeline.
+          </p>
+
+          <table class="score-table">
+            <thead><tr><th>Signal</th><th>Points</th></tr></thead>
+            <tbody>
+              <tr><td>NO_WEBSITE</td><td><span class="pts">40</span> — clearest need</td></tr>
+              <tr><td>BROKEN_WEBSITE</td><td><span class="pts">35</span></td></tr>
+              <tr><td>SOCIAL_ONLY</td><td><span class="pts">30</span></td></tr>
+              <tr><td>DIRECTORY_ONLY</td><td><span class="pts">28</span></td></tr>
+              <tr><td>DOMAIN_ONLY</td><td><span class="pts">20</span></td></tr>
+              <tr><td>VALID_WEBSITE</td><td><span class="pts">0</span> — skipped as lead</td></tr>
+              <tr><td>Has phone number</td><td><span class="pts">+15</span></td></tr>
+              <tr><td>Has email</td><td><span class="pts">+10</span></td></tr>
+              <tr><td>Rating 4.0+ with 20+ reviews</td><td><span class="pts">+15</span></td></tr>
+              <tr><td>Rating 3.0–3.9 with reviews</td><td><span class="pts">+8</span></td></tr>
+              <tr><td>Has Instagram</td><td><span class="pts">+5</span></td></tr>
+              <tr><td>Category is restaurant/clinic/salon/gym/shop</td><td><span class="pts">+10</span></td></tr>
+            </tbody>
+          </table>
+
+          <div class="tier-grid">
+            <div class="tier-card hot">
+              <div class="tier-name">🔥 HOT</div>
+              <div class="tier-range">Score 70+</div>
+              <div class="tier-desc">Best prospects. Move forward immediately.</div>
+            </div>
+            <div class="tier-card warm">
+              <div class="tier-name">⚡ WARM</div>
+              <div class="tier-range">Score 45–69</div>
+              <div class="tier-desc">Worth reaching out. Move forward.</div>
+            </div>
+            <div class="tier-card low">
+              <div class="tier-name">❄️ LOW</div>
+              <div class="tier-range">Score below 45</div>
+              <div class="tier-desc">Saved in database but not processed further.</div>
+            </div>
+          </div>
+
+          <p class="explanation">
+            HOT and WARM leads get status <strong>QUALIFIED</strong> and move forward. LOW leads stop here. 
+            The qualification_reason field records exactly why the score was given, so you can review the logic.
+          </p>
+
+          <div class="prompt-label">Paste This Prompt</div>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span>Prompt 5 — Lead Scoring</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+            <div class="prompt-text">Add a lead scoring and qualification module to LeadHunter AI.
+
+Create processing/lead_scorer.py that:
+- Scores every lead with status VERIFIED
+- Uses these signals and weights:
+
+  Website signals:
+  NO_WEBSITE = 40 points
+  BROKEN_WEBSITE = 35 points
+  SOCIAL_ONLY = 30 points
+  DIRECTORY_ONLY = 28 points
+  DOMAIN_ONLY = 20 points
+  VALID_WEBSITE = 0 points (skip as lead)
+
+  Business signals:
+  Has phone number = +15
+  Has email = +10
+  Rating 4.0+ with 20+ reviews = +15 (strong local presence, needs web)
+  Rating 3.0–3.9 with reviews = +8
+  Has Instagram = +5
+  Category is restaurant/hotel/clinic/salon/gym/shop = +10
+
+- Assigns a lead_tier:
+  Score 70+ = HOT
+  Score 45–69 = WARM
+  Score below 45 = LOW
+
+- LOW leads are saved but not processed further
+- Sets status to QUALIFIED for HOT and WARM leads
+- Saves lead_score, lead_tier, and qualification_reason to database
+
+Never invent data. Only use verified fields from the lead record.
+Test on the Vadodara restaurant leads. Show me the score, tier, and reason for each.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════════════ AI & DEMO ═══════════════════ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon cyan">🤖</div>
+        <div class="section-meta">
+          <div class="section-label">AI & Demo Pages — Prompts 6 and 7</div>
+          <div class="section-title">AI Personalization + Live Demo URLs</div>
+        </div>
+      </div>
+
+      <!-- PROMPT 6 -->
+      <div class="step-card" id="prompt6">
+        <div class="step-head">
+          <div class="step-number">6</div>
+          <div class="step-title">AI Personalization (Claude API)</div>
+          <span class="step-badge badge-info">AI Powered</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            This connects to the Claude API to generate outreach messages. It only processes <strong>QUALIFIED leads (HOT or WARM)</strong>. 
+            For each lead, it sends the business data to Claude and gets back two things:
+          </p>
+          <p class="explanation">
+            <strong>A personalized cold email</strong> — subject line (max 8 words) + body (max 120 words, professional Hindi-English mix is fine).<br>
+            <strong>A WhatsApp message</strong> — max 80 words, casual but professional, ending with one clear question.
+          </p>
+          <p class="explanation">
+            The messages are different depending on website_status:
+          </p>
+          <table class="score-table">
+            <thead><tr><th>Website Status</th><th>Message Angle</th></tr></thead>
+            <tbody>
+              <tr><td>NO_WEBSITE</td><td>Focus on the opportunity, not the failure</td></tr>
+              <tr><td>BROKEN_WEBSITE</td><td>"I noticed your site seems to be down"</td></tr>
+              <tr><td>SOCIAL_ONLY</td><td>"I see you're active on Instagram — a website could help customers find you faster"</td></tr>
+            </tbody>
+          </table>
+          <p class="explanation">
+            The message includes a placeholder <strong>&#123;&#123;DEMO_URL&#125;&#125;</strong> which is replaced in the next step with a real link. 
+            There is a 0.5-second delay between each API call. Status becomes PERSONALIZED.
+          </p>
+          <div class="info-box tip">
+            <span class="icon">✅</span>
+            <div class="text">Test on 3 HOT leads first. Review the generated messages carefully. <strong>Do not send anything yet.</strong></div>
+          </div>
+
+          <div class="prompt-label">Paste This Prompt</div>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span>Prompt 6 — AI Personalization</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+            <div class="prompt-text">Add an AI message generation module to LeadHunter AI.
+
+Create ai/personalizer.py that:
+- Processes every lead with status QUALIFIED (HOT or WARM tier only)
+- Uses the Anthropic Python SDK with model claude-sonnet-4-6
+- Generates a personalized cold email and a WhatsApp message for each lead
+- The system prompt must say:
+  "You are a professional web design consultant in India. Generate
+  concise, natural outreach messages. Use only the provided business
+  data. Never invent services, prices, awards, menu items, or facts
+  not present in the input. Keep messages short and human."
+- Input to Claude for each lead:
+  business_name, city, category, phone, website_status,
+  rating, review_count, instagram, facebook
+
+- Email format:
+  Subject line (max 8 words)
+  Body (max 120 words, professional Hindi-English mix is fine)
+- WhatsApp format:
+  Max 80 words, casual but professional, ends with one clear question
+- If website_status is NO_WEBSITE: focus on opportunity, not failure
+- If BROKEN_WEBSITE: mention "I noticed your site seems to be down"
+- If SOCIAL_ONLY: mention "I see you're active on Instagram — a website could help customers find you faster"
+- Add demo_url placeholder as: {{DEMO_URL}} in the message
+- Saves email_message and whatsapp_message to the database
+- Sets status to PERSONALIZED
+- Adds 0.5s delay between Claude API calls to avoid rate limits
+
+Use ANTHROPIC_API_KEY from config. Add anthropic to requirements.txt.
+Test on 3 HOT leads. Show me the generated messages for each.
+Do not send anything yet.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPT 7 -->
+      <div class="step-card" id="prompt7">
+        <div class="step-head">
+          <div class="step-number">7</div>
+          <div class="step-title">Demo URL Generator</div>
+          <span class="step-badge badge-info">FastAPI</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            This builds two things. First, a <strong>URL generator</strong> that creates a unique demo link for each lead:
+          </p>
+          <div class="code-block">https://yourdomain.com/preview/shree-restaurant-vadodara</div>
+          <p class="explanation">
+            The slug is generated from the business name and city — all lowercased, spaces replaced by hyphens, special characters removed.
+          </p>
+          <p class="explanation">
+            Second, a <strong>FastAPI server</strong> running locally on port 8000 that serves demo HTML pages. 
+            When someone visits that URL, they see a clean single-page website showing the business name, location, category, 
+            contact details, and a call-to-action button.
+          </p>
+          <p class="explanation">
+            After generating the URL, the system makes a request to it to confirm it loads and the business name appears. 
+            If it works, demo_status becomes READY. The <strong>&#123;&#123;DEMO_URL&#125;&#125; placeholder</strong> in all messages from Prompt 6 
+            is now replaced with the actual link.
+          </p>
+          <div class="info-box warning">
+            <span class="icon">⚠️</span>
+            <div class="text">At this point your demo URLs only work locally on your computer. See the <a href="#demo-public" style="color:var(--accent)">Public Demo Links</a> section below to fix this before sending any real emails.</div>
+          </div>
+
+          <div class="prompt-label">Paste This Prompt</div>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span>Prompt 7 — Demo URL Generator</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+            <div class="prompt-text">Add a personalized demo URL system to LeadHunter AI.
+
+Create demo/url_generator.py that:
+- For every lead with status PERSONALIZED, generates a unique preview URL
+- URL format: {DEMO_BASE_URL}/{slug}
+  where slug = business_name + city, lowercased, spaces to hyphens, special chars removed
+  Example: https://yourdomain.com/preview/shree-restaurant-vadodara
+- Also stores a fallback: {DEMO_BASE_URL}?lead_id={lead_id}
+
+Create a simple FastAPI demo server in demo/server.py that:
+- Runs locally on port 8000 during development
+- Route: GET /preview/{slug}
+- Loads lead data from SQLite using the slug
+- Returns an HTML page populated with:
+  business_name, city, category, phone, address (if available), rating
+- Uses a Jinja2 HTML template (create demo/templates/preview.html)
+- The template should be a clean, modern single-page site showing:
+  "We built this demo website for {business_name}"
+  Business info section
+  Contact section
+  CTA button: "Want a site like this? Contact us"
+
+After generating the URL:
+- Make an HTTP GET request to verify the page loads
+- Check that the business name appears in the response
+- Set demo_status to READY if verification passes, FAILED if it fails
+- Update demo_url in the database
+- Replace {{DEMO_URL}} placeholder in email_message and whatsapp_message
+
+Add fastapi, uvicorn, jinja2, httpx to requirements.txt.
+Show me the generated URLs for 3 leads and the demo page HTML output.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════════════ GOOGLE CLOUD MANUAL SETUP ═══════════════════ -->
+    <div class="section" id="google-cloud">
+      <div class="section-header">
+        <div class="section-icon gold">☁️</div>
+        <div class="section-meta">
+          <div class="section-label">Manual Setup — Required Before Prompt 8</div>
+          <div class="section-title">Google Cloud Service Account</div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head">
+          <div class="step-number presetup">★</div>
+          <div class="step-title">Google Cloud Console Setup (Manual Steps)</div>
+          <span class="step-badge badge-setup">Do This First</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            This is the missing piece many guides skip. You <strong>cannot run Prompt 8</strong> until these manual steps are done. 
+            This is what allows your code to write into your Google Sheet automatically.
+          </p>
+
+          <div style="counter-reset: steps; margin: 16px 0;">
+            <div class="info-box note" style="margin-bottom:10px;">
+              <span class="icon">1️⃣</span>
+              <div class="text">
+                Go to <strong>console.cloud.google.com</strong>. Create a new project or select an existing one. 
+                Go to <strong>APIs & Services</strong>, search for <strong>Google Sheets API</strong>, and enable it.
+              </div>
+            </div>
+            <div class="info-box note" style="margin-bottom:10px;">
+              <span class="icon">2️⃣</span>
+              <div class="text">
+                Go to <strong>IAM & Admin → Service Accounts</strong>. Click <strong>Create Service Account</strong>. 
+                Name it <strong>leadhunter-bot</strong> and click through the wizard.
+              </div>
+            </div>
+            <div class="info-box note" style="margin-bottom:10px;">
+              <span class="icon">3️⃣</span>
+              <div class="text">
+                Click on the service account email → go to the <strong>Keys tab</strong> → click <strong>Add Key</strong> → 
+                choose <strong>JSON</strong> → download the file.
+              </div>
+            </div>
+            <div class="info-box note" style="margin-bottom:10px;">
+              <span class="icon">4️⃣</span>
+              <div class="text">
+                Save that downloaded JSON file into your project folder and rename it to <strong>google_creds.json</strong>.
+              </div>
+            </div>
+            <div class="info-box note">
+              <span class="icon">5️⃣</span>
+              <div class="text">
+                Open your Google Sheet → click <strong>Share</strong> → paste the service account's email 
+                (e.g. <code style="color:var(--cyan)">leadhunter-bot@your-project-id.iam.gserviceaccount.com</code>) → 
+                set permission to <strong>Editor</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ CRM & APPROVAL ═══════════════════ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon gold">📊</div>
+        <div class="section-meta">
+          <div class="section-label">CRM & Approval — Prompts 8 and 9</div>
+          <div class="section-title">Google Sheets Logging + Human Approval Gate</div>
+        </div>
+      </div>
+
+      <!-- PROMPT 8 -->
+      <div class="step-card" id="prompt8">
+        <div class="step-head">
+          <div class="step-number">8</div>
+          <div class="step-title">Google Sheets Logging</div>
+          <span class="step-badge badge-info">CRM</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            This builds the Google Sheets logging module. It connects using the google_creds.json file from the manual setup above. 
+            It creates a tab called <strong>Leads</strong> in your sheet if it doesn't exist and adds all column headers.
+          </p>
+          <p class="explanation">
+            From this point forward, every time a lead changes status, the corresponding row in Google Sheets is updated automatically. 
+            It <strong>never creates duplicate rows</strong> — it looks up leads by their Lead ID in column A first. 
+            If a row exists, it updates it. If not, it appends a new one.
+          </p>
+          <p class="explanation">
+            It also maintains a second tab called <strong>Runs</strong> that logs each pipeline execution with a summary. 
+            If Google Sheets fails for any reason, it logs the error and saves everything locally as CSV so you don't lose data.
+          </p>
+          <div class="info-box tip">
+            <span class="icon">✅</span>
+            <div class="text">After running this, sync your 5 Vadodara restaurant leads and confirm rows appear in your sheet before continuing.</div>
+          </div>
+
+          <div class="prompt-label">Paste This Prompt</div>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span>Prompt 8 — Google Sheets Logging</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+            <div class="prompt-text">Add Google Sheets integration to LeadHunter AI.
+
+Create logging/sheets_logger.py that:
+- Connects to Google Sheets using a service account JSON file
+  (path from GOOGLE_CREDS_PATH in config)
+- Uses the sheet ID from GOOGLE_SHEET_ID in config
+- Creates a "Leads" sheet tab if it doesn't exist
+- Adds these column headers if not present:
+  Lead ID | Business Name | Category | City | Phone | Email |
+  Address | Website | Website Status | Lead Score | Lead Tier |
+  Qualification Reason | Demo URL | Demo Status | Email Message |
+  WhatsApp Message | Approval Status | Email Status | WhatsApp Status |
+  First Contacted At | Last Contacted At | Status | Source | Created At |
+  Updated At | Error
+- For each lead, find the existing row by Lead ID (column A)
+- If found: UPDATE that row (never create duplicates)
+- If not found: APPEND a new row
+- Syncs after every status change (VERIFIED, QUALIFIED, SCORED, PERSONALIZED, etc.)
+- If Google Sheets API fails: logs the error, saves locally, retries on next run
+- At end of each run, logs a summary row in a "Runs" sheet tab with:
+  run_date, city, business_type, discovered, qualified, hot, warm, demo_ready, errors
+
+Add gspread and google-auth to requirements.txt.
+Test by syncing the 5 Vadodara restaurant leads. Show me the Google Sheets output.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPT 9 -->
+      <div class="step-card" id="prompt9">
+        <div class="step-head">
+          <div class="step-number">9</div>
+          <div class="step-title">Human Approval System</div>
+          <span class="step-badge badge-hot">Safety Layer</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            This is the <strong>most important safety layer</strong> in the system. Every lead that is PERSONALIZED 
+            and has demo_status READY is moved into an approvals queue.
+          </p>
+          <p class="explanation">
+            When you run the approval viewer in your terminal, it shows you each pending lead one at a time with 
+            the lead name, tier, score, website status, demo URL, email preview, and WhatsApp preview. 
+            You press <strong>A to approve, R to reject, or S to skip</strong>.
+          </p>
+          <p class="explanation">
+            Rejected leads are marked REJECTED and permanently excluded from outreach. 
+            Approved leads are marked APPROVED and cleared for sending.
+          </p>
+          <p class="explanation">
+            The system enforces a strict rule — it will <strong>never send a message</strong> unless:
+          </p>
+          <table class="score-table">
+            <thead><tr><th>Condition</th><th>Value Required</th></tr></thead>
+            <tbody>
+              <tr><td>approval_status</td><td>Must be APPROVED</td></tr>
+              <tr><td>DRY_RUN in config</td><td>Must be False</td></tr>
+              <tr><td>email_status / whatsapp_status</td><td>Must NOT be SENT (no re-sending)</td></tr>
+              <tr><td>Lead flag</td><td>Must NOT be DO_NOT_CONTACT</td></tr>
+            </tbody>
+          </table>
+
+          <div class="prompt-label">Paste This Prompt</div>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span>Prompt 9 — Human Approval System</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+            <div class="prompt-text">Add a human approval gate to LeadHunter AI.
+
+Create approval/approval_queue.py that:
+- Moves every lead with status PERSONALIZED and demo_status READY
+  into an approval queue in a new SQLite table called approvals
+- Each approval record contains:
+  approval_id, lead_id, business_name, lead_score, lead_tier,
+  email_message, whatsapp_message, demo_url, website_status,
+  approval_status (default: PENDING_APPROVAL), reviewed_at, notes
+
+Create approval/approval_viewer.py that:
+- Prints a clear formatted summary of all PENDING_APPROVAL leads in the terminal
+- For each lead shows: name, tier, score, website status, demo URL,
+  email preview (first 3 lines), WhatsApp preview
+- Asks the user: [A]pprove / [R]eject / [S]kip
+- Updates approval_status in SQLite and Google Sheets accordingly
+- Rejected leads get status REJECTED and are never contacted
+- Approved leads get status APPROVED and are ready for sending
+
+Add a safety rule: the system must NEVER send outreach unless:
+  1. approval_status == APPROVED
+  2. DRY_RUN in config is False
+  3. The lead has not already been contacted (email_status or whatsapp_status != SENT)
+  4. Lead is not marked DO_NOT_CONTACT
+
+Default DRY_RUN = true in config.
+Test the approval viewer with the 5 restaurant leads.
+Show me the terminal output and confirm approved leads are updated in SQLite.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════════════ LIVE OUTREACH ═══════════════════ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon red">📨</div>
+        <div class="section-meta">
+          <div class="section-label">Live Outreach — Prompt 10</div>
+          <div class="section-title">Email + WhatsApp Sending</div>
+        </div>
+      </div>
+
+      <!-- PROMPT 10 -->
+      <div class="step-card" id="prompt10">
+        <div class="step-head">
+          <div class="step-number">10</div>
+          <div class="step-title">Email + WhatsApp Sending</div>
+          <span class="step-badge badge-hot">Real Sends</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            Run this <strong>only after everything above is working</strong>. This creates the email sender (Gmail SMTP with your app password) 
+            and the WhatsApp sender (Meta Cloud API). Both check the same safety conditions before every single send.
+          </p>
+          <p class="explanation">
+            The rate limiter is set to <strong>max 10 emails per hour</strong> and <strong>max 20 WhatsApp messages per hour</strong> 
+            to avoid getting flagged as spam. There is a 3-second delay between each email. For WhatsApp, if you get a 
+            429 rate-limit error it waits 60 seconds and tries once more before marking the lead as FAILED.
+          </p>
+          <div class="info-box warning">
+            <span class="icon">⚠️</span>
+            <div class="text">
+              <strong>Start in DRY_RUN mode first.</strong> In DRY_RUN mode, the system prints exactly what it would send without making any real API call. 
+              Only set <strong>DRY_RUN=false</strong> in your .env when you are genuinely ready to send real messages to real businesses.
+            </div>
+          </div>
+
+          <div class="prompt-label">Paste This Prompt</div>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span>Prompt 10 — Email + WhatsApp Sending</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+            <div class="prompt-text">Add outreach execution to LeadHunter AI. Only run this after Prompt 9 is working.
+
+Create outreach/email_sender.py that:
+- Sends email only to APPROVED leads where DRY_RUN is False
+- Uses Gmail SMTP with the SENDER_EMAIL and GMAIL_APP_PASSWORD from config
+- Before sending, checks: lead is APPROVED, email is valid, not already sent,
+  demo URL is working, not DO_NOT_CONTACT
+- After sending: updates email_status to SENT, records sent_at timestamp
+- On failure: marks email_status as FAILED, logs the error, continues to next lead
+- Adds 3-second delay between each email
+
+Create outreach/whatsapp_sender.py that:
+- Sends WhatsApp messages only to APPROVED leads where DRY_RUN is False
+- Uses Meta WhatsApp Cloud API with WHATSAPP_TOKEN from config
+- Sends to the normalized phone number with India +91 prefix
+- Before sending: same safety checks as email
+- After sending: updates whatsapp_status to SENT
+- On 429 error: waits 60 seconds and retries once, then marks FAILED
+
+Create outreach/rate_limiter.py:
+- Max 10 emails per hour
+- Max 20 WhatsApp messages per hour
+- Configurable in config.py
+
+If DRY_RUN is True: print "DRY RUN — would send to {name}: {message preview}"
+and update status to DRY_RUN_SENT without making any API call.
+
+Test in DRY_RUN mode first. Only disable DRY_RUN manually when ready for real sends.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════════════ ROBUSTNESS ═══════════════════ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon green">🛡️</div>
+        <div class="section-meta">
+          <div class="section-label">Robustness Layer — Prompts 11 and 12</div>
+          <div class="section-title">Error Recovery + Master Orchestrator</div>
+        </div>
+      </div>
+
+      <!-- PROMPT 11 -->
+      <div class="step-card" id="prompt11">
+        <div class="step-head">
+          <div class="step-number robustness">11</div>
+          <div class="step-title">Error Recovery + Retry System</div>
+          <span class="step-badge badge-info">Bulletproof</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            This builds proper error handling across the entire system. It creates a <strong>classify_error</strong> function that 
+            categorizes every error by type, and a retry system with exponential backoff.
+          </p>
+          <table class="score-table">
+            <thead><tr><th>Error Type</th><th>Behavior</th></tr></thead>
+            <tbody>
+              <tr><td>TRANSIENT</td><td>Retry with exponential backoff — 2s, 4s, 8s</td></tr>
+              <tr><td>RATE_LIMIT</td><td>Read Retry-After header, wait exactly that long, retry once</td></tr>
+              <tr><td>AUTH_ERROR</td><td>Stop immediately — wrong API key. Print clear error.</td></tr>
+              <tr><td>QUOTA_EXCEEDED</td><td>Stop entire batch, preserve all completed work</td></tr>
+              <tr><td>PERMANENT</td><td>Log and skip this lead, continue with others</td></tr>
+            </tbody>
+          </table>
+          <p class="explanation">
+            The <strong>resume capability</strong> is the most important part — if the pipeline crashes or you close your terminal 
+            halfway through, the next time you run it, it checks which leads have already completed each stage and skips them. 
+            You never re-process completed work and you never lose progress.
+          </p>
+
+          <div class="prompt-label">Paste This Prompt</div>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span>Prompt 11 — Error Recovery + Retry System</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+            <div class="prompt-text">Improve LeadHunter AI error handling across all modules.
+
+Create utils/error_handler.py with:
+- A classify_error(exception) function that returns:
+  TRANSIENT, RATE_LIMIT, AUTH_ERROR, QUOTA_EXCEEDED,
+  INVALID_INPUT, NOT_FOUND, PERMANENT, UNKNOWN
+- A retry_with_backoff(func, max_retries=3, base_delay=2) function:
+  - On TRANSIENT: retry with exponential backoff (2s, 4s, 8s)
+  - On RATE_LIMIT: check Retry-After header, wait that time, retry once
+  - On AUTH_ERROR: stop immediately, print clear error message, do not retry
+  - On QUOTA_EXCEEDED: stop the entire batch, preserve all completed work
+  - On PERMANENT: log and skip this lead, continue with others
+- All errors get logged to a local errors.log file with timestamp and lead_id
+
+Update every module (serpapi_search, website_checker, personalizer,
+sheets_logger, email_sender, whatsapp_sender) to use error_handler.
+
+Add a resume capability to database.py:
+- Before starting any stage, check which leads have already completed that stage
+- Skip completed leads (do not repeat successful work)
+- This makes the full pipeline safely resumable after a crash
+
+Test by simulating:
+1. A fake 429 error — confirm it stops gracefully
+2. An interrupted run — confirm it resumes from the right point
+3. A bad lead with no phone — confirm it skips and continues</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPT 12 -->
+      <div class="step-card" id="prompt12">
+        <div class="step-head">
+          <div class="step-number robustness">12</div>
+          <div class="step-title">Master Orchestrator</div>
+          <span class="step-badge badge-info">Final Pipeline</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            This replaces whatever is in main.py with a proper master orchestrator. From this point you run the entire system 
+            with a single command:
+          </p>
+          <div class="code-block">python main.py --city "Vadodara" --type "restaurants" --max 10</div>
+          <p class="explanation">
+            It runs all 12 stages in the right order, shows live progress as it goes 
+            (<em>Processing lead 3/10: Shree Restaurant...</em>), skips leads that already completed each stage, 
+            and at the end prints a clean summary:
+          </p>
+          <table class="score-table">
+            <thead><tr><th>Summary Line</th><th>What It Shows</th></tr></thead>
+            <tbody>
+              <tr><td>Discovered</td><td>Total businesses found</td></tr>
+              <tr><td>Duplicates removed</td><td>How many were skipped</td></tr>
+              <tr><td>Have websites</td><td>Already have a working site</td></tr>
+              <tr><td>No/broken website</td><td>Your target prospects</td></tr>
+              <tr><td>HOT / WARM leads</td><td>Breakdown by tier</td></tr>
+              <tr><td>Demo URLs ready</td><td>Pages that are live</td></tr>
+              <tr><td>Awaiting approval</td><td>Leads pending your review</td></tr>
+              <tr><td>Sent (or DRY RUN)</td><td>Messages dispatched</td></tr>
+            </tbody>
+          </table>
+          <p class="explanation">One failed lead never stops the entire batch.</p>
+
+          <div class="prompt-label">Paste This Prompt</div>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span>Prompt 12 — Master Orchestrator</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+            <div class="prompt-text">Create the final LeadHunter AI master orchestrator in main.py.
+
+Accept command-line arguments:
+  python main.py --city "Vadodara" --type "restaurants" --max 10
+
+Run these stages in order:
+  1. Validate input (city and type must not be empty)
+  2. Discover businesses via SerpAPI
+  3. Normalize and deduplicate
+  4. Check websites (5 at a time with 1s delay)
+  5. Score and qualify leads
+  6. Generate AI personalization for HOT and WARM leads only
+  7. Generate demo URLs
+  8. Sync all results to Google Sheets
+  9. Show approval queue in terminal
+  10. Send outreach (DRY_RUN mode unless manually disabled)
+  11. Log final run to Google Sheets Runs tab
+
+Rules:
+- One failed lead must never stop the entire batch
+- Skip any lead that has already completed a stage (resumable)
+- Respect rate limits: max 5 concurrent website checks, 1s between API calls
+- If MAX_LEADS is set in config, stop discovery once reached
+- Print live progress: "Processing lead 3/10: Shree Restaurant..."
+
+At the end print a clean summary:
+  Discovered: X businesses
+  Duplicates removed: X
+  Have websites: X
+  No/broken website: X
+  HOT leads: X
+  WARM leads: X
+  Demo URLs ready: X
+  Awaiting approval: X
+  Sent (or DRY RUN): X
+  Failures: X
+
+Test with: python main.py --city "Vadodara" --type "restaurants" --max 5
+Show me the full terminal output and the Google Sheets log.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════════════ PUBLIC DEMO LINKS ═══════════════════ -->
+    <div class="section" id="demo-public">
+      <div class="section-header">
+        <div class="section-icon cyan">🌐</div>
+        <div class="section-meta">
+          <div class="section-label">Infrastructure — Do This Before Any Real Sends</div>
+          <div class="section-title">Make Demo Links Work on Any Device</div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head">
+          <div class="step-number presetup">★</div>
+          <div class="step-title">Automatic Public Tunnel via Cloudflare</div>
+          <span class="step-badge badge-setup">Required</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            Right now your demo URLs point to <code style="color:var(--cyan)">localhost:8000</code> — which only works on your own computer. 
+            When a prospect receives your email and clicks the link, it will fail to load on their phone or laptop.
+          </p>
+          <p class="explanation">
+            The fix is <strong>Cloudflare Tunnel</strong> — free, no signup needed. Install <code style="color:var(--cyan)">cloudflared</code> on your computer, 
+            then run:
+          </p>
+          <div class="code-block">cloudflared tunnel --url http://localhost:8500</div>
+          <p class="explanation">
+            This gives you a public HTTPS URL like <code style="color:var(--cyan)">https://xyz-abc.trycloudflare.com</code> that works on any device anywhere in the world.
+          </p>
+          <p class="explanation">
+            The system is configured to do this <strong>automatically</strong> — when it sends an email, it starts the tunnel, 
+            captures the public URL, and replaces all localhost links in every message with the live public link before sending.
+          </p>
+          <p class="explanation">
+            Update your .env:
+          </p>
+          <div class="env-block">
+            <div class="env-block-header">.env update</div>
+            <div class="env-line"><span class="env-key">DEMO_BASE_URL</span><span class="env-eq">=</span><span class="env-val">https://your-tunnel-url.trycloudflare.com/preview</span></div>
+          </div>
+          <div class="info-box tip">
+            <span class="icon">💡</span>
+            <div class="text">If you later get a custom domain like <strong>demos.youragency.com</strong>, put that in DEMO_BASE_URL instead and it becomes permanent — no more tunnel needed.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════════════ WEB DASHBOARD ═══════════════════ -->
+    <div class="section" id="dashboard">
+      <div class="section-header">
+        <div class="section-icon blue">🖥️</div>
+        <div class="section-meta">
+          <div class="section-label">Web Dashboard — Manage Everything Visually</div>
+          <div class="section-title">One-Click Control Panel</div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head">
+          <div class="step-number presetup">★</div>
+          <div class="step-title">Launch the Web Dashboard</div>
+          <span class="step-badge badge-info">Built-in</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            Once everything above is working from the command line, launch the visual dashboard with:
+          </p>
+          <div class="code-block">python main.py --web --port 8500
+# or
+python web/app.py --port 8500</div>
+          <p class="explanation">
+            Open your browser to <code style="color:var(--cyan)">http://localhost:8500</code>. From here you can manage everything with button clicks:
+          </p>
+          <table class="score-table">
+            <thead><tr><th>Button</th><th>What It Does</th></tr></thead>
+            <tbody>
+              <tr><td>Discover Leads</td><td>Triggers SerpAPI search for any city and category</td></tr>
+              <tr><td>Verify Websites</td><td>Runs HTTP site classification</td></tr>
+              <tr><td>Score & Qualify</td><td>Computes HOT/WARM/LOW tiers</td></tr>
+              <tr><td>AI Personalize</td><td>Generates cold email and WhatsApp copy</td></tr>
+              <tr><td>Generate Demos</td><td>Builds personalized landing pages</td></tr>
+              <tr><td>Review & Approve</td><td>Side-by-side Approve / Reject cards</td></tr>
+              <tr><td>Dispatch Outreach</td><td>Sends emails and WhatsApp with DRY_RUN guards</td></tr>
+              <tr><td>Run Full Pipeline</td><td>End-to-end automation in one click</td></tr>
+              <tr><td>Google Sheets Sync</td><td>Manual sync trigger</td></tr>
+              <tr><td>Export to CSV</td><td>Download all lead data</td></tr>
+            </tbody>
+          </table>
+          <p class="explanation">
+            The dashboard shows live metric cards updating in real time as leads move through the pipeline, 
+            and a live log console streaming terminal output directly in your browser. 
+            It uses the same SQLite database as the command-line system.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════════════ FOLLOW-UP ENGINE ═══════════════════ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon green">🔄</div>
+        <div class="section-meta">
+          <div class="section-label">Optional — Build This Last</div>
+          <div class="section-title">Follow-Up Engine</div>
+        </div>
+      </div>
+
+      <!-- PROMPT 13 -->
+      <div class="step-card" id="prompt13">
+        <div class="step-head">
+          <div class="step-number optional">13</div>
+          <div class="step-title">Follow-Up Sequence Engine</div>
+          <span class="step-badge badge-optional">Optional</span>
+        </div>
+        <div class="step-body">
+          <p class="explanation">
+            Run this <strong>only after you have sent real initial outreach and confirmed it works</strong>. 
+            This builds a follow-up engine that tracks the lifecycle of every contacted lead.
+          </p>
+          <table class="score-table">
+            <thead><tr><th>Day</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>Day 0</td><td>Initial message sent</td></tr>
+              <tr><td>Day 3</td><td>First follow-up if no reply</td></tr>
+              <tr><td>Day 7</td><td>Second follow-up if still no reply</td></tr>
+              <tr><td>Day 10</td><td>Mark as COLD and stop</td></tr>
+            </tbody>
+          </table>
+          <p class="explanation">
+            Every follow-up message is generated fresh by the AI — different from the original pitch, 
+            references that this is a follow-up, and adds a new angle or question. 
+            It goes through the same human approval gate as initial outreach.
+          </p>
+          <p class="explanation">
+            It <strong>never messages</strong> leads who replied, who said stop, or who already converted.
+          </p>
+          <div class="code-block">python main.py --followups</div>
+
+          <div class="prompt-label">Paste This Prompt</div>
+          <div class="prompt-block">
+            <div class="prompt-block-header">
+              <span>Prompt 13 — Follow-Up Engine</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+            <div class="prompt-text">Add a follow-up management system to LeadHunter AI.
+
+Create followup/followup_engine.py that:
+- Tracks outreach lifecycle for every contacted lead
+- Follow-up schedule (configurable in config.py):
+  Day 0 = Initial message sent
+  Day 3 = Follow-up 1 (if no reply)
+  Day 7 = Follow-up 2 (if still no reply)
+  Day 10 = Stop (mark as COLD)
+- Never follow up if:
+  Lead replied (status = REPLIED)
+  Lead said stop (status = DO_NOT_CONTACT)
+  Lead converted (status = CONVERTED)
+  Maximum follow-ups reached
+- Generate a new follow-up message using Claude API:
+  - Short, different from original pitch
+  - References that this is a follow-up
+  - Does not repeat the exact same pitch
+  - Adds new value or question
+- All follow-ups go through the same approval queue as initial outreach
+- Default: DRY_RUN and HUMAN_APPROVAL for follow-ups
+
+Run with:
+  python main.py --followups
+
+Show me leads due for follow-up and the generated messages.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════════════ FILE STRUCTURE ═══════════════════ -->
+    <div class="section" id="file-structure">
+      <div class="section-header">
+        <div class="section-icon blue">📁</div>
+        <div class="section-meta">
+          <div class="section-label">Reference</div>
+          <div class="section-title">Complete File Structure</div>
+        </div>
+      </div>
+
+      <div class="file-tree">
+<span class="tree-dir">leadhunter-ai/</span>
+<span class="tree-indent"><span class="tree-file">├── main.py</span><span class="tree-comment">← Master orchestrator</span></span>
+<span class="tree-indent"><span class="tree-file">├── config.py</span><span class="tree-comment">← All settings + env vars</span></span>
+<span class="tree-indent"><span class="tree-file">├── database.py</span><span class="tree-comment">← SQLite setup</span></span>
+<span class="tree-indent"><span class="tree-file">├── models.py</span><span class="tree-comment">← Lead dataclass</span></span>
+<span class="tree-indent"><span class="tree-file">├── .env</span><span class="tree-comment">← API keys (never commit to Git)</span></span>
+<span class="tree-indent"><span class="tree-file">├── google_creds.json</span><span class="tree-comment">← Service Account JSON (never commit)</span></span>
+<span class="tree-indent"><span class="tree-file">└── requirements.txt</span></span>
+
+<span class="tree-indent"><span class="tree-dir">├── discovery/</span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-file">└── serpapi_search.py</span></span></span>
+
+<span class="tree-indent"><span class="tree-dir">├── processing/</span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-file">├── normalize.py</span></span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-file">├── deduplicate.py</span></span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-file">├── website_checker.py</span></span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-file">└── lead_scorer.py</span></span></span>
+
+<span class="tree-indent"><span class="tree-dir">├── ai/</span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-file">└── personalizer.py</span></span></span>
+
+<span class="tree-indent"><span class="tree-dir">├── demo/</span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-file">├── url_generator.py</span></span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-file">├── server.py</span></span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-dir">└── templates/</span></span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-indent"><span class="tree-file">└── preview.html</span></span></span></span>
+
+<span class="tree-indent"><span class="tree-dir">├── logging/</span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-file">└── sheets_logger.py</span></span></span>
+
+<span class="tree-indent"><span class="tree-dir">├── approval/</span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-file">├── approval_queue.py</span></span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-file">└── approval_viewer.py</span></span></span>
+
+<span class="tree-indent"><span class="tree-dir">├── outreach/</span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-file">├── email_sender.py</span></span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-file">├── whatsapp_sender.py</span></span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-file">└── rate_limiter.py</span></span></span>
+
+<span class="tree-indent"><span class="tree-dir">├── followup/</span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-file">└── followup_engine.py</span></span></span>
+
+<span class="tree-indent"><span class="tree-dir">├── web/</span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-file">└── app.py</span><span class="tree-comment">← Web dashboard server</span></span></span>
+
+<span class="tree-indent"><span class="tree-dir">└── utils/</span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-file">├── logger.py</span></span></span>
+<span class="tree-indent"><span class="tree-indent"><span class="tree-file">└── error_handler.py</span></span></span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════════════ COMMON ERRORS ═══════════════════ -->
+    <div class="section" id="errors">
+      <div class="section-header">
+        <div class="section-icon red">🔧</div>
+        <div class="section-meta">
+          <div class="section-label">Reference</div>
+          <div class="section-title">Common Errors & Fixes</div>
+        </div>
+      </div>
+
+      <table class="error-table">
+        <thead>
+          <tr>
+            <th>Error</th>
+            <th>Cause</th>
+            <th>Fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>HTTP 429</td>
+            <td>Too many requests to SerpAPI or any external API</td>
+            <td>Add delay between calls, use retry_with_backoff from error_handler.py</td>
+          </tr>
+          <tr>
+            <td>GOOGLE_AUTH_ERROR</td>
+            <td>Wrong credentials JSON path or file not found</td>
+            <td>Check GOOGLE_CREDS_PATH in .env matches actual file location</td>
+          </tr>
+          <tr>
+            <td>Demo URL broken</td>
+            <td>FastAPI server not running when URL is verified</td>
+            <td>Start the demo server with <code style="color:var(--cyan);font-size:12px">uvicorn demo.server:app</code> first</td>
+          </tr>
+          <tr>
+            <td>Duplicate leads</td>
+            <td>lead_id hash mismatch due to normalization order</td>
+            <td>Check that normalization runs before hashing in models.py</td>
+          </tr>
+          <tr>
+            <td>Claude API slow</td>
+            <td>Too many tokens in the request</td>
+            <td>Reduce max_tokens, add 0.5s delay between calls</td>
+          </tr>
+          <tr>
+            <td>Demo link not opening on phone</td>
+            <td>URL points to localhost — only works on your computer</td>
+            <td>Set up Cloudflare Tunnel, update DEMO_BASE_URL in .env</td>
+          </tr>
+          <tr>
+            <td>Google Sheets not updating</td>
+            <td>Service account email not added as Editor to the sheet</td>
+            <td>Open the sheet → Share → paste the service account email → set Editor</td>
+          </tr>
+          <tr>
+            <td>Phone number format wrong</td>
+            <td>+91 not stripped before hashing or storage</td>
+            <td>Ensure normalize.py runs first and strips to 10 digits</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">LeadHunter AI · Complete Execution Guide</div>
+    <div class="footer-stack">
+      <span class="tech-tag">Python</span>
+      <span class="tech-tag">Claude API</span>
+      <span class="tech-tag">SerpAPI</span>
+      <span class="tech-tag">SQLite</span>
+      <span class="tech-tag">Google Sheets</span>
+      <span class="tech-tag">FastAPI</span>
+      <span class="tech-tag">WhatsApp Cloud API</span>
+      <span class="tech-tag">Cloudflare Tunnel</span>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+function copyPrompt(btn) {
+  const block = btn.closest('.prompt-block');
+  const text = block.querySelector('.prompt-text').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.innerText;
+    btn.innerText = 'Copied!';
+    btn.style.background = 'rgba(52,211,153,0.15)';
+    btn.style.borderColor = 'rgba(52,211,153,0.35)';
+    btn.style.color = '#34D399';
+    setTimeout(() => {
+      btn.innerText = orig;
+      btn.style.background = '';
+      btn.style.borderColor = '';
+      btn.style.color = '';
+    }, 2000);
+  });
+}
+
+// Highlight active nav link on scroll
+const sections = document.querySelectorAll('[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.style.color = '';
+        link.style.borderLeftColor = 'transparent';
+        link.style.background = '';
+      });
+      const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+      if (active) {
+        active.style.color = 'var(--text)';
+        active.style.borderLeftColor = 'var(--accent)';
+        active.style.background = 'var(--accent-glow)';
+      }
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
+Displaying leadhunter-ai-guide.html.

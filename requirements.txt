@@ -1,0 +1,10 @@
+python-dotenv
+google-search-results
+httpx
+beautifulsoup4
+anthropic
+fastapi
+uvicorn
+jinja2
+gspread
+google-auth

@@ -1,0 +1,28 @@
+# Secrets and local configuration
+.env
+credentials.json
+*.pem
+*.key
+
+# Runtime data and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Local tool/editor files
+.vscode/
+.idea/
+.DS_Store
+
+# Generated local lead data
+leads_database.json
+dental_delhi_db.json
