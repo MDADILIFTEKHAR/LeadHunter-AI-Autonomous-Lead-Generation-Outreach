@@ -1,6 +1,9 @@
 from fastapi import FastAPI, Request, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.templating import Jinja2Templates
+from pydantic import BaseModel, Field
+from urllib.parse import quote_plus
+import json
 import sys
 import os
 
@@ -8,10 +11,101 @@ import os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from database import get_connection
+from database import init_db
+from discovery.serpapi_search import discover_leads
 import sqlite3
 
 app = FastAPI()
 templates = Jinja2Templates(directory="demo/templates")
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+class DiscoveryRequest(BaseModel):
+    address: str = Field(min_length=2, max_length=160)
+    niche: str = Field(min_length=2, max_length=80)
+    max_leads: int = Field(default=10, ge=1, le=100)
+
+
+def serialize_lead(row):
+    raw_data = {}
+    if row[22]:
+        try:
+            raw_data = json.loads(row[22])
+        except json.JSONDecodeError:
+            pass
+
+    address = row[5] or row[3] or ""
+    return {
+        "lead_id": row[0],
+        "business_name": row[1],
+        "category": row[2],
+        "city": row[3],
+        "phone": row[4],
+        "address": address,
+        "website_url": row[6],
+        "website_status": row[7],
+        "email": row[8],
+        "lead_score": row[11],
+        "lead_tier": row[12],
+        "demo_url": row[14],
+        "status": row[23],
+        "rating": raw_data.get("rating"),
+        "reviews": raw_data.get("reviews"),
+        "source_url": row[21],
+        "maps_url": f"https://www.google.com/maps/search/?api=1&query={quote_plus(f'{row[1]} {address}')}"
+    }
+
+
+@app.get("/", response_class=HTMLResponse)
+async def dashboard():
+    return FileResponse(os.path.join(ROOT_DIR, "frontend.html"))
+
+
+@app.get("/api/leads")
+async def list_leads(limit: int = 50):
+    init_db()
+    limit = max(1, min(limit, 100))
+    with get_connection() as conn:
+        rows = conn.execute(
+            "SELECT * FROM leads ORDER BY created_at DESC LIMIT ?", (limit,)
+        ).fetchall()
+    return {"leads": [serialize_lead(row) for row in rows]}
+
+
+@app.get("/api/stats")
+async def pipeline_stats():
+    init_db()
+    with get_connection() as conn:
+        total = conn.execute("SELECT COUNT(*) FROM leads").fetchone()[0]
+        hot = conn.execute("SELECT COUNT(*) FROM leads WHERE lead_tier = 'HOT'").fetchone()[0]
+        warm = conn.execute("SELECT COUNT(*) FROM leads WHERE lead_tier = 'WARM'").fetchone()[0]
+        qualified = conn.execute("SELECT COUNT(*) FROM leads WHERE status = 'QUALIFIED'").fetchone()[0]
+    return {"total": total, "hot": hot, "warm": warm, "qualified": qualified}
+
+
+@app.post("/api/discover")
+async def run_discovery(payload: DiscoveryRequest):
+    init_db()
+    leads = discover_leads(payload.address.strip(), payload.niche.strip(), payload.max_leads)
+    return {
+        "count": len(leads),
+        "leads": [
+            serialize_lead(row)
+            for row in _rows_for_leads(leads)
+        ]
+    }
+
+
+def _rows_for_leads(leads):
+    if not leads:
+        return []
+    lead_ids = [lead.lead_id for lead in leads]
+    placeholders = ",".join("?" for _ in lead_ids)
+    with get_connection() as conn:
+        return conn.execute(
+            f"SELECT * FROM leads WHERE lead_id IN ({placeholders}) ORDER BY created_at DESC",
+            lead_ids,
+        ).fetchall()
 
 @app.get("/preview/{slug}", response_class=HTMLResponse)
 async def get_preview(request: Request, slug: str):

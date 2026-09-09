@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadHunter AI | Lead discovery workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #17211f;
+      --muted: #687571;
+      --paper: #f6f6f1;
+      --panel: #ffffff;
+      --line: #dce2dc;
+      --teal: #087f73;
+      --teal-dark: #07554f;
+      --mint: #d9f1e8;
+      --orange: #e8793a;
+      --orange-pale: #fff0e6;
+      --shadow: 0 18px 60px rgba(28, 61, 52, .09);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+    .shell { min-height: 100vh; display: grid; grid-template-columns: 240px 1fr; }
+    aside { background: var(--teal-dark); color: #effaf5; padding: 28px 20px; display: flex; flex-direction: column; }
+    .brand { display: flex; align-items: center; gap: 11px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -.03em; font-size: 18px; }
+    .brand-mark { width: 30px; height: 30px; background: var(--orange); color: white; display: grid; place-items: center; border-radius: 8px; font-weight: 700; }
+    .rail-label { margin: 58px 12px 14px; color: #9fc9be; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    nav a { color: #cce8df; display: flex; gap: 11px; align-items: center; padding: 11px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; margin-bottom: 4px; }
+    nav a.active, nav a:hover { background: rgba(255,255,255,.11); color: white; }
+    .rail-note { margin-top: auto; background: rgba(255,255,255,.08); padding: 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; color: #b8d8ce; font-size: 12px; line-height: 1.55; }
+    main { min-width: 0; padding: 34px clamp(22px, 4vw, 56px) 60px; }
+    .topbar { display: flex; justify-content: space-between; align-items: start; gap: 20px; margin-bottom: 30px; }
+    .eyebrow { color: var(--teal); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 4vw, 48px); line-height: 1.02; letter-spacing: -.05em; margin: 8px 0 10px; }
+    .intro { color: var(--muted); max-width: 610px; margin: 0; line-height: 1.6; }
+    .mode { display: inline-flex; gap: 8px; align-items: center; background: var(--mint); color: var(--teal-dark); border-radius: 999px; padding: 8px 13px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .mode::before { content: ''; width: 7px; height: 7px; background: var(--teal); border-radius: 50%; }
+    .search-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 22px; margin-bottom: 24px; }
+    .panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 19px; margin: 0; letter-spacing: -.025em; }
+    .hint { color: var(--muted); font-size: 12px; }
+    form { display: grid; grid-template-columns: minmax(200px, 1.4fr) minmax(180px, 1fr) 110px auto; gap: 10px; align-items: end; }
+    label { color: var(--muted); display: grid; gap: 7px; font-size: 12px; font-weight: 700; }
+    input, select { width: 100%; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); background: #fbfcf9; padding: 12px 13px; font: inherit; font-size: 14px; outline: none; }
+    input:focus, select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(8,127,115,.1); }
+    button { border: 0; border-radius: 7px; background: var(--orange); color: white; padding: 12px 18px; font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; }
+    button:hover { background: #d9662c; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+    .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 17px; }
+    .stat span { color: var(--muted); display: block; font-size: 12px; }
+    .stat strong { font-family: 'Space Grotesk', sans-serif; display: block; font-size: 29px; margin-top: 8px; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); gap: 20px; }
+    .results, .map-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+    .count { background: var(--orange-pale); color: #ad4c1e; border-radius: 999px; padding: 5px 9px; font-size: 11px; font-weight: 700; }
+    #lead-list { max-height: 600px; overflow: auto; }
+    .lead { padding: 17px 20px; border-bottom: 1px solid #edf0ec; cursor: pointer; transition: background .18s; }
+    .lead:last-child { border-bottom: 0; }
+    .lead:hover, .lead.selected { background: #f3faf6; }
+    .lead-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+    .lead-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; }
+    .lead-category { color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .tier { font-size: 10px; font-weight: 700; padding: 5px 7px; border-radius: 5px; background: #eaf3ef; color: var(--teal-dark); }
+    .tier.hot { color: #b94b2b; background: #fff0e8; }
+    .lead-address { color: var(--muted); font-size: 12px; margin: 12px 0 10px; line-height: 1.45; }
+    .lead-meta { display: flex; flex-wrap: wrap; gap: 7px 14px; color: var(--muted); font-size: 11px; }
+    .empty { padding: 48px 24px; text-align: center; color: var(--muted); font-size: 13px; }
+    .empty strong { display: block; color: var(--ink); font-family: 'Space Grotesk', sans-serif; margin-bottom: 7px; font-size: 17px; }
+    .map-panel { min-height: 450px; display: flex; flex-direction: column; }
+    #map { flex: 1; min-height: 360px; background: #e4ebe4; }
+    #map iframe { display: block; width: 100%; height: 100%; min-height: 360px; border: 0; }
+    .map-placeholder { height: 100%; min-height: 360px; display: grid; place-items: center; text-align: center; padding: 35px; color: var(--muted); background: repeating-linear-gradient(135deg, #e6eee8 0, #e6eee8 1px, #edf3ed 1px, #edf3ed 12px); }
+    .map-placeholder strong { display: block; color: var(--teal-dark); font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin-bottom: 8px; }
+    .map-footer { padding: 13px 17px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); }
+    .map-link { color: var(--teal); font-weight: 700; text-decoration: none; }
+    .toast { position: fixed; right: 22px; bottom: 22px; max-width: 360px; background: var(--ink); color: white; padding: 13px 16px; border-radius: 8px; font-size: 13px; box-shadow: var(--shadow); transform: translateY(140%); transition: transform .25s; }
+    .toast.show { transform: translateY(0); }
+    @media (max-width: 900px) { .shell { grid-template-columns: 1fr; } aside { min-height: auto; padding: 16px 20px; } .rail-label, .rail-note { display: none; } nav { display: flex; gap: 4px; margin-top: 16px; } nav a { margin: 0; } .workspace { grid-template-columns: 1fr; } }
+    @media (max-width: 650px) { main { padding: 26px 15px 40px; } .topbar { display: block; } .mode { margin-top: 18px; } form { grid-template-columns: 1fr 1fr; } form label:first-child, form button { grid-column: span 2; } .stats { grid-template-columns: repeat(2, 1fr); } .map-panel { min-height: 390px; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand"><span class="brand-mark">L</span> LeadHunter AI</div>
+      <div class="rail-label">Workspace</div>
+      <nav>
+        <a class="active" href="#discover">Discover leads</a>
+        <a href="#results">Lead pipeline</a>
+      </nav>
+      <div class="rail-note">A human approval gate stays between AI-generated outreach and delivery.</div>
+    </aside>
+    <main>
+      <div class="topbar">
+        <div>
+          <div class="eyebrow">Lead intelligence workspace</div>
+          <h1>Find the businesses<br>worth meeting.</h1>
+          <p class="intro">Search a location and niche to create a focused prospect list. Every result keeps its address, source, score, and map context in one view.</p>
+        </div>
+        <div class="mode">Dry-run mode</div>
+      </div>
+
+      <section class="search-panel" id="discover">
+        <div class="panel-heading"><h2>Build a lead list</h2><span class="hint">Google Maps discovery via SerpAPI</span></div>
+        <form id="discover-form">
+          <label>Address or area<input id="address" name="address" placeholder="e.g. Connaught Place, Delhi" required></label>
+          <label>Business niche<input id="niche" name="niche" placeholder="e.g. dental clinics" required></label>
+          <label>Max leads<select id="max-leads" name="max_leads"><option>5</option><option selected>10</option><option>25</option><option>50</option></select></label>
+          <button type="submit" id="search-button">Find leads</button>
+        </form>
+      </section>
+
+      <section class="stats" aria-label="Pipeline statistics">
+        <div class="stat"><span>Total leads</span><strong id="total-stat">—</strong></div>
+        <div class="stat"><span>Hot prospects</span><strong id="hot-stat">—</strong></div>
+        <div class="stat"><span>Warm prospects</span><strong id="warm-stat">—</strong></div>
+        <div class="stat"><span>Qualified</span><strong id="qualified-stat">—</strong></div>
+      </section>
+
+      <section class="workspace" id="results">
+        <div class="results">
+          <div class="section-head"><h2>Generated leads</h2><span class="count" id="result-count">0 results</span></div>
+          <div id="lead-list"><div class="empty"><strong>Your next list starts here</strong>Search an address and business niche to load prospects.</div></div>
+        </div>
+        <div class="map-panel">
+          <div class="section-head"><h2>Location context</h2><span class="hint" id="map-label">Select a lead</span></div>
+          <div id="map"><div class="map-placeholder"><div><strong>Map view</strong><span>Select a lead to inspect its Google Maps location.</span></div></div></div>
+          <div class="map-footer"><span id="selected-address">No location selected</span><a class="map-link" id="maps-link" href="#" target="_blank" rel="noreferrer" hidden>Open in Google Maps</a></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+    const state = { leads: [], selected: null };
+    const $ = (selector) => document.querySelector(selector);
+
+    function showToast(message) {
+      const toast = $('#toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      window.setTimeout(() => toast.classList.remove('show'), 3600);
+    }
+
+    function updateStats(stats) {
+      $('#total-stat').textContent = stats.total ?? 0;
+      $('#hot-stat').textContent = stats.hot ?? 0;
+      $('#warm-stat').textContent = stats.warm ?? 0;
+      $('#qualified-stat').textContent = stats.qualified ?? 0;
+    }
+
+    function renderLeads(leads) {
+      state.leads = leads;
+      $('#result-count').textContent = `${leads.length} result${leads.length === 1 ? '' : 's'}`;
+      const list = $('#lead-list');
+      if (!leads.length) {
+        list.innerHTML = '<div class="empty"><strong>No leads found</strong>Try a broader address, a nearby area, or a different niche.</div>';
+        return;
+      }
+      list.innerHTML = leads.map((lead, index) => `
+        <article class="lead${index === 0 ? ' selected' : ''}" data-index="${index}">
+          <div class="lead-top"><div><div class="lead-name">${escapeHtml(lead.business_name || 'Unnamed business')}</div><div class="lead-category">${escapeHtml(lead.category || 'Business')}</div></div><span class="tier ${lead.lead_tier === 'HOT' ? 'hot' : ''}">${escapeHtml(lead.lead_tier || lead.status || 'DISCOVERED')}</span></div>
+          <div class="lead-address">${escapeHtml(lead.address || lead.city || 'Address unavailable')}</div>
+          <div class="lead-meta"><span>${lead.rating ? `${lead.rating} rating` : 'Rating not listed'}</span><span>${lead.reviews ? `${lead.reviews} reviews` : 'Reviews not listed'}</span><span>${escapeHtml(lead.phone || 'Phone unavailable')}</span></div>
+        </article>`).join('');
+      list.querySelectorAll('.lead').forEach((item) => item.addEventListener('click', () => selectLead(Number(item.dataset.index))));
+      selectLead(0);
+    }
+
+    function selectLead(index) {
+      state.selected = state.leads[index];
+      if (!state.selected) return;
+      document.querySelectorAll('.lead').forEach((item, itemIndex) => item.classList.toggle('selected', itemIndex === index));
+      const lead = state.selected;
+      const query = encodeURIComponent(`${lead.business_name} ${lead.address || lead.city || ''}`);
+      $('#map-label').textContent = lead.business_name;
+      $('#selected-address').textContent = lead.address || lead.city || 'Address unavailable';
+      $('#maps-link').href = lead.maps_url || `https://www.google.com/maps/search/?api=1&query=${query}`;
+      $('#maps-link').hidden = false;
+      $('#map').innerHTML = `<iframe title="Google Maps location for ${escapeHtml(lead.business_name)}" src="https://www.google.com/maps?q=${query}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#039;', '"': '&quot;' }[character]));
+    }
+
+    async function loadStats() {
+      try { updateStats(await (await fetch('/api/stats')).json()); } catch { showToast('Start the FastAPI server to load live stats.'); }
+    }
+
+    async function loadLeads() {
+      try { renderLeads((await (await fetch('/api/leads?limit=50')).json()).leads || []); } catch { /* The empty state remains useful before the API starts. */ }
+    }
+
+    $('#discover-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = $('#search-button');
+      button.disabled = true;
+      button.textContent = 'Searching…';
+      try {
+        const response = await fetch('/api/discover', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ address: $('#address').value, niche: $('#niche').value, max_leads: Number($('#max-leads').value) }) });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || 'Discovery failed');
+        renderLeads(data.leads || []);
+        await loadStats();
+        showToast(`${data.count || 0} leads added to the pipeline.`);
+      } catch (error) { showToast(error.message || 'Could not reach the discovery service.'); }
+      finally { button.disabled = false; button.textContent = 'Find leads'; }
+    });
+
+    loadStats();
+    loadLeads();
+  </script>
+</body>
+</html>
