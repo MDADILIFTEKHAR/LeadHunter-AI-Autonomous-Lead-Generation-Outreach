@@ -6,7 +6,7 @@ from models import Lead, LeadStatus
 from utils.logger import logger
 from utils.error_handler import error_handler
 
-def discover_leads(city: str, business_type: str, max_results: int = 10):
+def discover_leads(city: str, business_type: str, max_results: int = 10, include_existing: bool = False):
     """
     Discovers leads using SerpAPI Google Maps search.
     """
@@ -69,8 +69,8 @@ def discover_leads(city: str, business_type: str, max_results: int = 10):
                 "source_url": item.get("website")
             }
 
-            if not business_name or not phone:
-                logger.warning(f"Skipping {business_name} due to missing essential data (phone).")
+            if not business_name or not phone or not address:
+                logger.warning(f"Skipping {business_name} due to missing listing data (name, phone, or address).")
                 continue
 
             lead = Lead(
@@ -87,6 +87,8 @@ def discover_leads(city: str, business_type: str, max_results: int = 10):
 
             if get_lead(lead.lead_id):
                 logger.info(f"Skipping duplicate lead: {business_name} ({lead.lead_id})")
+                if include_existing:
+                    saved_leads.append(lead)
                 continue
 
             save_lead(lead)

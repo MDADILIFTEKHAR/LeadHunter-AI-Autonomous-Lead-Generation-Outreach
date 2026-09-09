@@ -67,6 +67,7 @@
     .tier.hot { color: #b94b2b; background: #fff0e8; }
     .lead-address { color: var(--muted); font-size: 12px; margin: 12px 0 10px; line-height: 1.45; }
     .lead-meta { display: flex; flex-wrap: wrap; gap: 7px 14px; color: var(--muted); font-size: 11px; }
+    .lead-source { color: var(--teal); font-size: 10px; font-weight: 700; margin-top: 9px; }
     .empty { padding: 48px 24px; text-align: center; color: var(--muted); font-size: 13px; }
     .empty strong { display: block; color: var(--ink); font-family: 'Space Grotesk', sans-serif; margin-bottom: 7px; font-size: 17px; }
     .map-panel { min-height: 450px; display: flex; flex-direction: column; }
@@ -104,7 +105,7 @@
       </div>
 
       <section class="search-panel" id="discover">
-        <div class="panel-heading"><h2>Build a lead list</h2><span class="hint">Google Maps discovery via SerpAPI</span></div>
+          <div class="panel-heading"><h2>Build a lead list</h2><span class="hint">Business listings from Google Maps via SerpAPI</span></div>
         <form id="discover-form">
           <label>Address or area<input id="address" name="address" placeholder="e.g. Connaught Place, Delhi" required></label>
           <label>Business niche<input id="niche" name="niche" placeholder="e.g. dental clinics" required></label>
@@ -164,7 +165,7 @@
         <article class="lead${index === 0 ? ' selected' : ''}" data-index="${index}">
           <div class="lead-top"><div><div class="lead-name">${escapeHtml(lead.business_name || 'Unnamed business')}</div><div class="lead-category">${escapeHtml(lead.category || 'Business')}</div></div><span class="tier ${lead.lead_tier === 'HOT' ? 'hot' : ''}">${escapeHtml(lead.lead_tier || lead.status || 'DISCOVERED')}</span></div>
           <div class="lead-address">${escapeHtml(lead.address || lead.city || 'Address unavailable')}</div>
-          <div class="lead-meta"><span>${lead.rating ? `${lead.rating} rating` : 'Rating not listed'}</span><span>${lead.reviews ? `${lead.reviews} reviews` : 'Reviews not listed'}</span><span>${escapeHtml(lead.phone || 'Phone unavailable')}</span></div>
+          <div class="lead-meta"><span>${lead.rating ? `${lead.rating} rating` : 'Rating not listed'}</span><span>${lead.reviews ? `${lead.reviews} reviews` : 'Reviews not listed'}</span><span>${escapeHtml(lead.phone || 'Phone unavailable')}</span></div><div class="lead-source">${escapeHtml(lead.source_name || 'Google Maps source')} · ${escapeHtml(lead.listing_quality || 'Review listing')}</div>
         </article>`).join('');
       list.querySelectorAll('.lead').forEach((item) => item.addEventListener('click', () => selectLead(Number(item.dataset.index))));
       selectLead(0);
@@ -207,7 +208,7 @@
         renderLeads(data.leads || []);
         await loadStats();
         showToast(`${data.count || 0} leads added to the pipeline.`);
-      } catch (error) { showToast(error.message || 'Could not reach the discovery service.'); }
+      } catch (error) { showToast(error.message || 'Could not reach the discovery service. Check the API configuration.'); }
       finally { button.disabled = false; button.textContent = 'Find leads'; }
     });
 

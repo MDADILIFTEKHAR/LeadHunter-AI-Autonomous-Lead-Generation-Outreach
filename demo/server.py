@@ -12,6 +12,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from database import get_connection
 from database import init_db
+from config import config
 from discovery.serpapi_search import discover_leads
 import sqlite3
 
@@ -52,7 +53,10 @@ def serialize_lead(row):
         "rating": raw_data.get("rating"),
         "reviews": raw_data.get("reviews"),
         "source_url": row[21],
-        "maps_url": f"https://www.google.com/maps/search/?api=1&query={quote_plus(f'{row[1]} {address}')}"
+        "maps_url": f"https://www.google.com/maps/search/?api=1&query={quote_plus(f'{row[1]} {address}')}" ,
+        "source_name": "Google Maps via SerpAPI",
+        "listing_quality": "Address and phone found" if row[4] and row[5] else "Needs review",
+        "contact_note": "Business listing contact; verify the person before outreach"
     }
 
 
@@ -86,7 +90,17 @@ async def pipeline_stats():
 @app.post("/api/discover")
 async def run_discovery(payload: DiscoveryRequest):
     init_db()
-    leads = discover_leads(payload.address.strip(), payload.niche.strip(), payload.max_leads)
+    if not config.SERPAPI_KEY:
+        raise HTTPException(
+            status_code=503,
+            detail="SERPAPI_KEY is not configured. Add it to .env and restart the server."
+        )
+    leads = discover_leads(
+        payload.address.strip(),
+        payload.niche.strip(),
+        payload.max_leads,
+        include_existing=True,
+    )
     return {
         "count": len(leads),
         "leads": [
