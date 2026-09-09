@@ -135,6 +135,8 @@ Start the demo preview server:
 uvicorn demo.server:app --reload
 ```
 
+This also opens the LeadHunter workspace at `http://127.0.0.1:8000/`. Enter any address or area and a business niche to discover leads, inspect their details, and open the selected business in Google Maps. The dashboard uses the same SQLite database and discovery service as the command-line pipeline.
+
 The command-line help is always available with `python main.py --help`.
 
 ## Configuration
