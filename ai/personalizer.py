@@ -1,3 +1,4 @@
+import os
 import time
 import json
 import httpx
@@ -9,7 +10,7 @@ from utils.error_handler import error_handler
 
 # OpenRouter configuration
 OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions"
-MODEL_NAME = "~google/gemini-flash-latest"
+MODEL_NAME = os.getenv("OPENROUTER_MODEL", "google/gemini-2.0-flash-001")
 
 SYSTEM_PROMPT = (
     "You are a professional web design consultant in India. Generate concise, natural outreach messages. "

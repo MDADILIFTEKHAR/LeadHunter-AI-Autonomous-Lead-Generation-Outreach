@@ -94,7 +94,7 @@ def verify_website(lead: Lead) -> str:
         return classification
 
     def check_site():
-        with httpx.Client(follow_redirects=True, timeout=10.0, verify=False) as client:
+        with httpx.Client(follow_redirects=True, timeout=10.0, verify=True) as client:
             response = client.get(url)
             if response.status_code != 200:
                 raise Exception(f"HTTP {response.status_code}")

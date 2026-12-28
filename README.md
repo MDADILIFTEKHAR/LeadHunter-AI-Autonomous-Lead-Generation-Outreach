@@ -1,179 +1,80 @@
-# LeadHunter AI
+# LeadHunter AI v2.0 — Autonomous Lead Generation & Intelligent Outreach SaaS
 
-> Discover better prospects. Understand their digital presence. Reach out with context.
+> Discover verified B2B prospects. Analyze online presence with transparency. Score explainably. Reach out only after human approval.
 
-LeadHunter AI is an end-to-end Python pipeline for finding local businesses, evaluating their online presence, prioritizing opportunities, generating tailored outreach, and sending only after human approval.
+LeadHunter AI has been upgraded from a single-user CLI prototype into a **multi-tenant, workspace-isolated SaaS platform** built with **FastAPI**, **SQLAlchemy 2.0**, **PostgreSQL/SQLite**, **Celery + Redis**, **OpenRouter AI**, and a modern **dark-industrial SaaS dashboard** (built-in live SPA + Next.js App Router scaffold).
 
-The system is built for practical sales operations: every lead is stored, scored, enriched, and traceable through SQLite. The approval gate and default dry-run mode keep automation reviewable before any real email or WhatsApp message is sent.
+---
 
-## What It Does
+## Key Features
 
-| Stage | Responsibility | Result |
-| --- | --- | --- |
-| Discover | Search Google Maps through SerpAPI | New local business leads |
-| Clean | Normalize fields and remove duplicates | Consistent lead records |
-| Inspect | Check websites and classify online presence | Website opportunity signals |
-| Score | Combine business and website signals | HOT, WARM, or unqualified lead |
-| Personalize | Generate concise messages through OpenRouter | Email and WhatsApp drafts |
-| Demonstrate | Create and verify demo URLs | A concrete preview to share |
-| Approve | Present messages for human review | Approved outreach queue |
-| Reach | Send through email or WhatsApp adapters | Logged outreach activity |
-| Follow up | Apply timing rules to contacted leads | Controlled follow-up messages |
+- **Multi-Tenant Auth & RBAC:** JWT authentication, bcrypt hashing, email verification & password reset tokens, 5-role hierarchy (`super_admin`, `workspace_owner`, `admin`, `manager`, `sales_rep`), and strict `X-Workspace-ID` data isolation.
+- **Lead Discovery:** SerpAPI Google Maps integration with normalization, workspace deduplication, website filtering, and tracked discovery jobs.
+- **Verified Website Audit & AI Intelligence:** SSRF-safe HTTP/HTML auditing clearly separated from OpenRouter AI insights (never fabricates metrics, emails, or rankings).
+- **Explainable 0–100 Lead Scoring:** Workspace-configurable scoring weights producing HOT (80–100), WARM (50–79), and COLD (0–49) tiers with per-factor breakdowns.
+- **Mandatory Human Approval Gate:** Outbound Email and WhatsApp sends return `409 Conflict` until explicitly approved. Editing any message resets approval.
+- **CRM & Campaigns:** Full lead profiles, notes, contacts, activities, bulk actions, CSV/Excel export, campaign management, and real database-backed analytics.
+- **Follow-ups & Compliance:** Celery + Redis scheduled follow-ups, suppression/opt-out lists, WhatsApp Cloud API webhook verification (HMAC-SHA256), and immutable audit logs.
 
-## Architecture
+---
 
-```mermaid
-flowchart LR
-    CLI[main.py\nCLI orchestrator] --> DISC[Discovery\nSerpAPI]
-    DISC --> PROC[Processing\nnormalize, deduplicate, website check, scoring]
-    PROC --> DB[(SQLite\nleadhunter.db)]
-    DB --> AI[AI personalization\nOpenRouter]
-    AI --> DEMO[Demo URL\ngeneration and verification]
-    DEMO --> SHEETS[Google Sheets\noptional sync]
-    SHEETS --> APPROVAL[Human approval\nqueue]
-    APPROVAL --> OUTREACH[Outreach adapters\nEmail and WhatsApp]
-    OUTREACH --> DB
-    DB --> FOLLOWUP[Follow-up engine]
-    FOLLOWUP --> APPROVAL
-```
+## Documentation Index
 
-### Design Principles
+- [PROJECT_AUDIT.md](PROJECT_AUDIT.md) — Complete audit of the original codebase, bugs, and security findings.
+- [ARCHITECTURE.md](ARCHITECTURE.md) — System architecture, 20-entity DB schema, RBAC, and approval invariants.
+- [IMPLEMENTATION_ROADMAP.md](IMPLEMENTATION_ROADMAP.md) — Staged upgrade tracker.
+- [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) — Local Docker, Render, Vercel, PostgreSQL, and Redis deployment instructions.
 
-- **Human in the loop:** AI drafts messages; a person approves them before delivery.
-- **Provider boundaries:** Discovery, AI, Sheets, email, and WhatsApp integrations are isolated in focused modules.
-- **Resumable state:** SQLite records lead status, errors, outreach status, and follow-up count.
-- **Dry-run first:** `DRY_RUN=true` is the recommended starting configuration.
-- **Operational visibility:** Logs, status fields, and a final pipeline summary make each run inspectable.
+---
 
-## Pipeline Flow
-
-```mermaid
-flowchart TD
-    START([Start]) --> INPUT[City and business type]
-    INPUT --> SEARCH[Discover leads]
-    SEARCH --> DEDUPE[Normalize and deduplicate]
-    DEDUPE --> CHECK{Website present?}
-    CHECK -->|Yes| VERIFY[Verify and classify website]
-    CHECK -->|No| SCORE[Score opportunity]
-    VERIFY --> SCORE
-    SCORE --> QUALIFY{HOT or WARM?}
-    QUALIFY -->|No| DONE([Stored as unqualified])
-    QUALIFY -->|Yes| PERSONALIZE[Generate personalized drafts]
-    PERSONALIZE --> DEMO[Generate demo URL]
-    DEMO --> REVIEW[Human approval queue]
-    REVIEW --> DECISION{Approved?}
-    DECISION -->|No| HOLD([Rejected or held])
-    DECISION -->|Yes| SEND[Send in configured mode]
-    SEND --> TRACK[Update status and timestamps]
-    TRACK --> FOLLOW[Follow-up scheduler]
-    FOLLOW --> DONE2([Run complete])
-```
-
-## Repository Map
-
-```text
-main.py                    CLI pipeline orchestrator
-config.py                  Environment-backed configuration
-database.py                SQLite connection and persistence
-models.py                  Lead model and lifecycle statuses
-
-discovery/                 SerpAPI lead discovery
-processing/                Normalization, deduplication, website checks, scoring
-ai/                        OpenRouter message generation
-approval/                  Approval queue and review workflow
-outreach/                  Email, WhatsApp, and rate limiting
-followup/                  Follow-up scheduling and processing
-demo/                      Demo URL generation and preview server
-app_logging/               Google Sheets and run logging
-sukracollabs-automation/   Standalone outreach examples and deployment notes
-test_*.py                  Integration-style tests
-```
-
-## Requirements
-
-- Python 3.10 or newer
-- SerpAPI key for lead discovery
-- OpenRouter key for AI personalization
-- Google service-account credentials and Sheet ID for Sheets sync
-- Gmail app password for email sending
-- Meta WhatsApp Cloud credentials for WhatsApp sending
-
-## Quick Start
+## Quick Start (SaaS Backend + Built-in Dashboard)
 
 ```bash
-git clone https://github.com/MDADILIFTEKHAR/LeadHunter-AI-Autonomous-Lead-Generation-Outreach.git
-cd LeadHunter-AI-Autonomous-Lead-Generation-Outreach
-
-python -m venv .venv
-.venv\\Scripts\\activate       # Windows
-# source .venv/bin/activate      # macOS/Linux
-
 pip install -r requirements.txt
-copy .env.example .env          # Windows
-# cp .env.example .env           # macOS/Linux
+copy .env.example .env       # Windows (use cp on macOS/Linux)
+uvicorn backend.main:app --reload --port 8000
 ```
 
-Fill in `.env` with your own credentials. Keep the Google service-account JSON at the configured `GOOGLE_CREDS_PATH` location. Never commit either `.env` or the credentials JSON file.
+- Dashboard: `http://127.0.0.1:8000/`
+- Interactive OpenAPI Docs: `http://127.0.0.1:8000/docs`
+- Health Check: `http://127.0.0.1:8000/health`
 
-## Run It
+## Quick Start (Full Stack with Docker Compose)
 
-Start with dry-run mode and a small batch:
+```bash
+docker compose up --build
+```
+
+Runs PostgreSQL 16, Redis 7, FastAPI backend, Celery worker, Celery Beat, and Next.js frontend (`http://localhost:3000`).
+
+## Legacy CLI Pipeline (Preserved)
+
+The original CLI orchestrator remains available and stabilized:
 
 ```bash
 python main.py --city "Delhi" --type "dentists" --max 10
 ```
 
-Process scheduled follow-ups:
+---
+
+## Automated Tests
 
 ```bash
-python main.py --city "Delhi" --type "dentists" --followups
+pytest tests/ test_personalizer.py -q
+python -m compileall -q backend ai approval app_logging demo discovery followup outreach processing utils main.py config.py database.py models.py
 ```
 
-Start the demo preview server:
+---
 
-```bash
-uvicorn demo.server:app --reload
-```
+## External Credentials Required for Live Services
 
-This also opens the LeadHunter workspace at `http://127.0.0.1:8000/`. Enter any address or area and a business niche to discover leads, inspect their details, and open the selected business in Google Maps. The dashboard uses the same SQLite database and discovery service as the command-line pipeline.
+The platform defaults to `DRY_RUN=true` and safe deterministic fallbacks when optional provider keys are absent. To enable live external features, add these to `.env` (never commit `.env`):
 
-The command-line help is always available with `python main.py --help`.
-
-## Configuration
-
-All runtime settings are read from environment variables. See [.env.example](.env.example) for the complete list.
-
-Important settings include:
-
-- `DRY_RUN=true`: prevent real outreach while testing
-- `SERPAPI_KEY`: discovery provider credential
-- `OPENROUTER_API_KEY`: AI personalization credential
-- `GOOGLE_CREDS_PATH` and `GOOGLE_SHEET_ID`: optional Sheets integration
-- `SENDER_EMAIL` and `GMAIL_APP_PASSWORD`: email adapter credentials
-- `WHATSAPP_TOKEN` and `WHATSAPP_PHONE_ID`: WhatsApp Cloud credentials
-- `MAX_EMAILS_PER_HOUR` and `MAX_WHATSAPP_PER_HOUR`: delivery limits
-
-## Tests and Validation
-
-```bash
-python -m pytest -q
-python -m compileall -q ai approval app_logging demo discovery followup outreach processing utils main.py config.py database.py models.py
-```
-
-Tests use local SQLite state. External-service tests should use mocks or a dedicated development environment. The current personalizer test still targets an older Anthropic mock and should be updated to mock the OpenRouter call directly.
-
-## Security and Responsible Outreach
-
-Never commit `.env`, `credentials.json`, database files, logs, API keys, tokens, or Gmail app passwords. The repository `.gitignore` excludes these files, and `.env.example` contains placeholders only.
-
-Use a dedicated sending account, respect provider policies and applicable anti-spam laws, keep outreach rate-limited, and verify every generated message before enabling live delivery. If a credential has ever been exposed, revoke it and issue a replacement.
-
-## Current Limitations
-
-- Discovery, AI generation, Sheets sync, and delivery depend on external providers.
-- The application currently uses a local SQLite database and command-line orchestration.
-- Production deployment needs durable queues, secret management, monitoring, and provider-specific retry policies.
+- `SERPAPI_KEY` — Live Google Maps lead discovery
+- `OPENROUTER_API_KEY` — Live LLM intelligence & outreach drafting
+- `SENDER_EMAIL` & `GMAIL_APP_PASSWORD` — Live SMTP email delivery
+- `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, `WHATSAPP_WEBHOOK_VERIFY_TOKEN`, `WHATSAPP_APP_SECRET` — Official Meta WhatsApp Business Cloud API
 
 ## License
 
-This project is available under the [MIT License](LICENSE). You may use, modify, and distribute it under the terms of that license.
+MIT License — see [LICENSE](LICENSE).

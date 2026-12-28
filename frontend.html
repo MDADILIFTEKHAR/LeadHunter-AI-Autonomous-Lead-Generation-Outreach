@@ -1,219 +1,678 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LeadHunter AI | Lead discovery workspace</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadHunter AI — Autonomous Lead Generation SaaS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #17211f;
-      --muted: #687571;
-      --paper: #f6f6f1;
-      --panel: #ffffff;
-      --line: #dce2dc;
-      --teal: #087f73;
-      --teal-dark: #07554f;
-      --mint: #d9f1e8;
-      --orange: #e8793a;
-      --orange-pale: #fff0e6;
-      --shadow: 0 18px 60px rgba(28, 61, 52, .09);
+      --bg: #090c12;
+      --surface: #0f141d;
+      --surface-2: #151c28;
+      --surface-3: #1c2534;
+      --border: #232d3f;
+      --text: #e8edf5;
+      --muted: #8b98ae;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59,130,246,.14);
+      --green: #10b981;
+      --green-soft: rgba(16,185,129,.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245,158,11,.14);
+      --red: #ef4444;
+      --red-soft: rgba(239,68,68,.14);
+      --purple: #8b5cf6;
+      --radius: 10px;
+    }
+    html[data-theme="light"] {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #eef2f7;
+      --border: #dde3ec;
+      --text: #0f172a;
+      --muted: #5a677d;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans-serif; }
-    .shell { min-height: 100vh; display: grid; grid-template-columns: 240px 1fr; }
-    aside { background: var(--teal-dark); color: #effaf5; padding: 28px 20px; display: flex; flex-direction: column; }
-    .brand { display: flex; align-items: center; gap: 11px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -.03em; font-size: 18px; }
-    .brand-mark { width: 30px; height: 30px; background: var(--orange); color: white; display: grid; place-items: center; border-radius: 8px; font-weight: 700; }
-    .rail-label { margin: 58px 12px 14px; color: #9fc9be; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    nav a { color: #cce8df; display: flex; gap: 11px; align-items: center; padding: 11px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; margin-bottom: 4px; }
-    nav a.active, nav a:hover { background: rgba(255,255,255,.11); color: white; }
-    .rail-note { margin-top: auto; background: rgba(255,255,255,.08); padding: 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; color: #b8d8ce; font-size: 12px; line-height: 1.55; }
-    main { min-width: 0; padding: 34px clamp(22px, 4vw, 56px) 60px; }
-    .topbar { display: flex; justify-content: space-between; align-items: start; gap: 20px; margin-bottom: 30px; }
-    .eyebrow { color: var(--teal); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 4vw, 48px); line-height: 1.02; letter-spacing: -.05em; margin: 8px 0 10px; }
-    .intro { color: var(--muted); max-width: 610px; margin: 0; line-height: 1.6; }
-    .mode { display: inline-flex; gap: 8px; align-items: center; background: var(--mint); color: var(--teal-dark); border-radius: 999px; padding: 8px 13px; font-size: 12px; font-weight: 700; white-space: nowrap; }
-    .mode::before { content: ''; width: 7px; height: 7px; background: var(--teal); border-radius: 50%; }
-    .search-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 22px; margin-bottom: 24px; }
-    .panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
-    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 19px; margin: 0; letter-spacing: -.025em; }
-    .hint { color: var(--muted); font-size: 12px; }
-    form { display: grid; grid-template-columns: minmax(200px, 1.4fr) minmax(180px, 1fr) 110px auto; gap: 10px; align-items: end; }
-    label { color: var(--muted); display: grid; gap: 7px; font-size: 12px; font-weight: 700; }
-    input, select { width: 100%; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); background: #fbfcf9; padding: 12px 13px; font: inherit; font-size: 14px; outline: none; }
-    input:focus, select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(8,127,115,.1); }
-    button { border: 0; border-radius: 7px; background: var(--orange); color: white; padding: 12px 18px; font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; }
-    button:hover { background: #d9662c; }
-    button:disabled { opacity: .6; cursor: wait; }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
-    .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 17px; }
-    .stat span { color: var(--muted); display: block; font-size: 12px; }
-    .stat strong { font-family: 'Space Grotesk', sans-serif; display: block; font-size: 29px; margin-top: 8px; }
-    .workspace { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); gap: 20px; }
-    .results, .map-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-    .section-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--line); }
-    .count { background: var(--orange-pale); color: #ad4c1e; border-radius: 999px; padding: 5px 9px; font-size: 11px; font-weight: 700; }
-    #lead-list { max-height: 600px; overflow: auto; }
-    .lead { padding: 17px 20px; border-bottom: 1px solid #edf0ec; cursor: pointer; transition: background .18s; }
-    .lead:last-child { border-bottom: 0; }
-    .lead:hover, .lead.selected { background: #f3faf6; }
-    .lead-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
-    .lead-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; }
-    .lead-category { color: var(--muted); font-size: 12px; margin-top: 3px; }
-    .tier { font-size: 10px; font-weight: 700; padding: 5px 7px; border-radius: 5px; background: #eaf3ef; color: var(--teal-dark); }
-    .tier.hot { color: #b94b2b; background: #fff0e8; }
-    .lead-address { color: var(--muted); font-size: 12px; margin: 12px 0 10px; line-height: 1.45; }
-    .lead-meta { display: flex; flex-wrap: wrap; gap: 7px 14px; color: var(--muted); font-size: 11px; }
-    .lead-source { color: var(--teal); font-size: 10px; font-weight: 700; margin-top: 9px; }
-    .empty { padding: 48px 24px; text-align: center; color: var(--muted); font-size: 13px; }
-    .empty strong { display: block; color: var(--ink); font-family: 'Space Grotesk', sans-serif; margin-bottom: 7px; font-size: 17px; }
-    .map-panel { min-height: 450px; display: flex; flex-direction: column; }
-    #map { flex: 1; min-height: 360px; background: #e4ebe4; }
-    #map iframe { display: block; width: 100%; height: 100%; min-height: 360px; border: 0; }
-    .map-placeholder { height: 100%; min-height: 360px; display: grid; place-items: center; text-align: center; padding: 35px; color: var(--muted); background: repeating-linear-gradient(135deg, #e6eee8 0, #e6eee8 1px, #edf3ed 1px, #edf3ed 12px); }
-    .map-placeholder strong { display: block; color: var(--teal-dark); font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin-bottom: 8px; }
-    .map-footer { padding: 13px 17px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); }
-    .map-link { color: var(--teal); font-weight: 700; text-decoration: none; }
-    .toast { position: fixed; right: 22px; bottom: 22px; max-width: 360px; background: var(--ink); color: white; padding: 13px 16px; border-radius: 8px; font-size: 13px; box-shadow: var(--shadow); transform: translateY(140%); transition: transform .25s; }
-    .toast.show { transform: translateY(0); }
-    @media (max-width: 900px) { .shell { grid-template-columns: 1fr; } aside { min-height: auto; padding: 16px 20px; } .rail-label, .rail-note { display: none; } nav { display: flex; gap: 4px; margin-top: 16px; } nav a { margin: 0; } .workspace { grid-template-columns: 1fr; } }
-    @media (max-width: 650px) { main { padding: 26px 15px 40px; } .topbar { display: block; } .mode { margin-top: 18px; } form { grid-template-columns: 1fr 1fr; } form label:first-child, form button { grid-column: span 2; } .stats { grid-template-columns: repeat(2, 1fr); } .map-panel { min-height: 390px; } }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    h1, h2, h3, .brand { font-family: 'Space Grotesk', system-ui, sans-serif; margin: 0; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+    .app { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 17px; font-weight: 700; padding: 4px 10px 16px;
+      letter-spacing: -.02em;
+    }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 7px;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px;
+    }
+    .nav-group { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); padding: 14px 12px 6px; font-weight: 600; }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px; border-radius: 7px; cursor: pointer;
+      color: var(--muted); font-weight: 500; font-size: 13px;
+      border: 0; background: transparent; width: 100%; text-align: left;
+      transition: background .15s, color .15s;
+    }
+    .nav-item:hover { background: var(--surface-2); color: var(--text); }
+    .nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .badge {
+      display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
+      font-size: 11px; font-weight: 600;
+    }
+    .badge-hot { background: var(--red-soft); color: var(--red); }
+    .badge-warm { background: var(--amber-soft); color: var(--amber); }
+    .badge-cold { background: var(--surface-3); color: var(--muted); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-blue { background: var(--accent-soft); color: var(--accent); }
+    .main { display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      height: 58px; border-bottom: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 0 24px; position: sticky; top: 0; z-index: 20;
+    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .content { padding: 24px; max-width: 1400px; width: 100%; }
+    .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .page-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px;
+    }
+    .kpi-label { color: var(--muted); font-size: 12px; font-weight: 500; }
+    .kpi-val { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; margin-top: 6px; letter-spacing: -.03em; }
+    input, select, textarea {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      border-radius: 7px; padding: 8px 11px; font: inherit; font-size: 13px; outline: none; width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    label { display: grid; gap: 5px; font-size: 12px; color: var(--muted); font-weight: 500; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font: inherit; font-size: 13px;
+      font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-3); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-success { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn-danger { background: var(--red-soft); border-color: transparent; color: var(--red); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+    tr:hover td { background: var(--surface-2); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: end; }
+    .bar-row { display: grid; grid-template-columns: 110px 1fr 40px; gap: 10px; align-items: center; margin: 10px 0; font-size: 12px; }
+    .bar-track { height: 8px; background: var(--surface-3); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 99px; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,.68); display: grid; place-items: center;
+      z-index: 100; padding: 20px;
+    }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 26px; width: 100%; max-width: 440px; box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    }
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; background: var(--surface-3); border: 1px solid var(--border);
+      color: var(--text); padding: 11px 16px; border-radius: 9px; font-size: 13px; z-index: 200;
+      display: none; box-shadow: 0 12px 30px rgba(0,0,0,.4);
+    }
+    .toast.show { display: block; }
+    .hidden { display: none !important; }
+    .empty { text-align: center; padding: 36px 16px; color: var(--muted); }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill-dry { background: var(--amber-soft); color: var(--amber); padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    @media (max-width: 960px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <aside>
-      <div class="brand"><span class="brand-mark">L</span> LeadHunter AI</div>
-      <div class="rail-label">Workspace</div>
-      <nav>
-        <a class="active" href="#discover">Discover leads</a>
-        <a href="#results">Lead pipeline</a>
-      </nav>
-      <div class="rail-note">A human approval gate stays between AI-generated outreach and delivery.</div>
-    </aside>
-    <main>
-      <div class="topbar">
-        <div>
-          <div class="eyebrow">Lead intelligence workspace</div>
-          <h1>Find the businesses<br>worth meeting.</h1>
-          <p class="intro">Search a location and niche to create a focused prospect list. Every result keeps its address, source, score, and map context in one view.</p>
-        </div>
-        <div class="mode">Dry-run mode</div>
+  <div id="auth-modal" class="modal-bg hidden">
+    <div class="modal">
+      <div class="brand" style="padding:0 0 10px"><span class="brand-mark">L</span> LeadHunter AI</div>
+      <p style="color:var(--muted);margin:0 0 18px;font-size:13px">Sign in or create your isolated SaaS workspace.</p>
+      <div style="display:flex;gap:8px;margin-bottom:14px">
+        <button id="tab-login" class="btn btn-primary" style="flex:1" onclick="setAuthMode('login')">Sign In</button>
+        <button id="tab-register" class="btn" style="flex:1" onclick="setAuthMode('register')">Register</button>
       </div>
-
-      <section class="search-panel" id="discover">
-          <div class="panel-heading"><h2>Build a lead list</h2><span class="hint">Business listings from Google Maps via SerpAPI</span></div>
-        <form id="discover-form">
-          <label>Address or area<input id="address" name="address" placeholder="e.g. Connaught Place, Delhi" required></label>
-          <label>Business niche<input id="niche" name="niche" placeholder="e.g. dental clinics" required></label>
-          <label>Max leads<select id="max-leads" name="max_leads"><option>5</option><option selected>10</option><option>25</option><option>50</option></select></label>
-          <button type="submit" id="search-button">Find leads</button>
-        </form>
-      </section>
-
-      <section class="stats" aria-label="Pipeline statistics">
-        <div class="stat"><span>Total leads</span><strong id="total-stat">—</strong></div>
-        <div class="stat"><span>Hot prospects</span><strong id="hot-stat">—</strong></div>
-        <div class="stat"><span>Warm prospects</span><strong id="warm-stat">—</strong></div>
-        <div class="stat"><span>Qualified</span><strong id="qualified-stat">—</strong></div>
-      </section>
-
-      <section class="workspace" id="results">
-        <div class="results">
-          <div class="section-head"><h2>Generated leads</h2><span class="count" id="result-count">0 results</span></div>
-          <div id="lead-list"><div class="empty"><strong>Your next list starts here</strong>Search an address and business niche to load prospects.</div></div>
-        </div>
-        <div class="map-panel">
-          <div class="section-head"><h2>Location context</h2><span class="hint" id="map-label">Select a lead</span></div>
-          <div id="map"><div class="map-placeholder"><div><strong>Map view</strong><span>Select a lead to inspect its Google Maps location.</span></div></div></div>
-          <div class="map-footer"><span id="selected-address">No location selected</span><a class="map-link" id="maps-link" href="#" target="_blank" rel="noreferrer" hidden>Open in Google Maps</a></div>
-        </div>
-      </section>
-    </main>
+      <form id="auth-form" style="display:grid;gap:12px" onsubmit="submitAuth(event)">
+        <label id="name-wrap" class="hidden">Full Name<input id="auth-name" placeholder="Md Adil Iftekhar" /></label>
+        <label id="ws-wrap" class="hidden">Workspace Name<input id="auth-ws" placeholder="Acme Growth Studio" /></label>
+        <label>Email<input id="auth-email" type="email" required placeholder="you@company.com" /></label>
+        <label>Password<input id="auth-password" type="password" required minlength="8" placeholder="Min 8 characters" /></label>
+        <button type="submit" class="btn btn-primary" id="auth-submit">Sign In</button>
+      </form>
+      <p id="auth-error" style="color:var(--red);font-size:12px;margin:10px 0 0"></p>
+    </div>
   </div>
-  <div class="toast" id="toast" role="status"></div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">L</span> LeadHunter AI</div>
+      <div class="nav-group">Core</div>
+      <button class="nav-item active" data-view="overview" onclick="switchView('overview')">Overview</button>
+      <button class="nav-item" data-view="discovery" onclick="switchView('discovery')">Lead Discovery</button>
+      <button class="nav-item" data-view="leads" onclick="switchView('leads')">All Leads (CRM)</button>
+      <button class="nav-item" data-view="intelligence" onclick="switchView('intelligence')">AI Intelligence</button>
+      <div class="nav-group">Outreach</div>
+      <button class="nav-item" data-view="campaigns" onclick="switchView('campaigns')">Campaigns</button>
+      <button class="nav-item" data-view="email" onclick="switchView('email')">Email Outreach</button>
+      <button class="nav-item" data-view="whatsapp" onclick="switchView('whatsapp')">WhatsApp Outreach</button>
+      <button class="nav-item" data-view="followups" onclick="switchView('followups')">Follow-ups</button>
+      <div class="nav-group">Platform</div>
+      <button class="nav-item" data-view="analytics" onclick="switchView('analytics')">Analytics</button>
+      <button class="nav-item" data-view="team" onclick="switchView('team')">Team Management</button>
+      <button class="nav-item" data-view="integrations" onclick="switchView('integrations')">Integrations</button>
+      <button class="nav-item" data-view="settings" onclick="switchView('settings')">Settings</button>
+      <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--border);font-size:11px;color:var(--muted)">
+        Human Approval Gate: <strong style="color:var(--green)">ENFORCED</strong>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <input id="global-search" placeholder="Search leads..." style="width:220px" onkeydown="if(event.key==='Enter'){switchView('leads');loadLeads();}" />
+          <span class="pill-dry" id="mode-pill">DRY-RUN SAFE</span>
+        </div>
+        <div class="topbar-right">
+          <select id="workspace-select" style="width:170px" onchange="switchWorkspace(this.value)"></select>
+          <button class="btn btn-sm" onclick="toggleTheme()">Theme</button>
+          <button class="btn btn-sm" id="user-btn" onclick="logout()">Logout</button>
+        </div>
+      </header>
+      <main class="content" id="view-root"></main>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
   <script>
-    const state = { leads: [], selected: null };
-    const $ = (selector) => document.querySelector(selector);
+    const API = '/api/v1';
+    let token = localStorage.getItem('lh_token') || '';
+    let activeWs = localStorage.getItem('lh_workspace') || '';
+    let currentView = 'overview';
+    let authMode = 'login';
+    let currentUser = null;
 
-    function showToast(message) {
-      const toast = $('#toast');
-      toast.textContent = message;
-      toast.classList.add('show');
-      window.setTimeout(() => toast.classList.remove('show'), 3600);
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3200);
     }
 
-    function updateStats(stats) {
-      $('#total-stat').textContent = stats.total ?? 0;
-      $('#hot-stat').textContent = stats.hot ?? 0;
-      $('#warm-stat').textContent = stats.warm ?? 0;
-      $('#qualified-stat').textContent = stats.qualified ?? 0;
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
 
-    function renderLeads(leads) {
-      state.leads = leads;
-      $('#result-count').textContent = `${leads.length} result${leads.length === 1 ? '' : 's'}`;
-      const list = $('#lead-list');
-      if (!leads.length) {
-        list.innerHTML = '<div class="empty"><strong>No leads found</strong>Try a broader address, a nearby area, or a different niche.</div>';
-        return;
+    function toggleTheme() {
+      const h = document.documentElement;
+      h.dataset.theme = h.dataset.theme === 'dark' ? 'light' : 'dark';
+    }
+
+    async function api(path, opts = {}) {
+      const headers = Object.assign({'Content-Type': 'application/json'}, opts.headers || {});
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      if (activeWs) headers['X-Workspace-ID'] = activeWs;
+      const res = await fetch(API + path, Object.assign({}, opts, { headers }));
+      if (res.status === 401 && path !== '/auth/login') {
+        showAuth();
+        throw new Error('Authentication required');
       }
-      list.innerHTML = leads.map((lead, index) => `
-        <article class="lead${index === 0 ? ' selected' : ''}" data-index="${index}">
-          <div class="lead-top"><div><div class="lead-name">${escapeHtml(lead.business_name || 'Unnamed business')}</div><div class="lead-category">${escapeHtml(lead.category || 'Business')}</div></div><span class="tier ${lead.lead_tier === 'HOT' ? 'hot' : ''}">${escapeHtml(lead.lead_tier || lead.status || 'DISCOVERED')}</span></div>
-          <div class="lead-address">${escapeHtml(lead.address || lead.city || 'Address unavailable')}</div>
-          <div class="lead-meta"><span>${lead.rating ? `${lead.rating} rating` : 'Rating not listed'}</span><span>${lead.reviews ? `${lead.reviews} reviews` : 'Reviews not listed'}</span><span>${escapeHtml(lead.phone || 'Phone unavailable')}</span></div><div class="lead-source">${escapeHtml(lead.source_name || 'Google Maps source')} · ${escapeHtml(lead.listing_quality || 'Review listing')}</div>
-        </article>`).join('');
-      list.querySelectorAll('.lead').forEach((item) => item.addEventListener('click', () => selectLead(Number(item.dataset.index))));
-      selectLead(0);
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ detail: res.statusText }));
+        throw new Error(err.detail || 'Request failed');
+      }
+      const ct = res.headers.get('content-type') || '';
+      return ct.includes('application/json') ? res.json() : res.text();
     }
 
-    function selectLead(index) {
-      state.selected = state.leads[index];
-      if (!state.selected) return;
-      document.querySelectorAll('.lead').forEach((item, itemIndex) => item.classList.toggle('selected', itemIndex === index));
-      const lead = state.selected;
-      const query = encodeURIComponent(`${lead.business_name} ${lead.address || lead.city || ''}`);
-      $('#map-label').textContent = lead.business_name;
-      $('#selected-address').textContent = lead.address || lead.city || 'Address unavailable';
-      $('#maps-link').href = lead.maps_url || `https://www.google.com/maps/search/?api=1&query=${query}`;
-      $('#maps-link').hidden = false;
-      $('#map').innerHTML = `<iframe title="Google Maps location for ${escapeHtml(lead.business_name)}" src="https://www.google.com/maps?q=${query}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+    function showAuth() { document.getElementById('auth-modal').classList.remove('hidden'); }
+    function hideAuth() { document.getElementById('auth-modal').classList.add('hidden'); }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('name-wrap').classList.toggle('hidden', mode !== 'register');
+      document.getElementById('ws-wrap').classList.toggle('hidden', mode !== 'register');
+      document.getElementById('tab-login').className = mode === 'login' ? 'btn btn-primary' : 'btn';
+      document.getElementById('tab-register').className = mode === 'register' ? 'btn btn-primary' : 'btn';
+      document.getElementById('auth-submit').textContent = mode === 'login' ? 'Sign In' : 'Create Workspace';
+      document.getElementById('auth-error').textContent = '';
     }
 
-    function escapeHtml(value) {
-      return String(value ?? '').replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#039;', '"': '&quot;' }[character]));
+    async function submitAuth(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('auth-error');
+      errEl.textContent = '';
+      try {
+        const body = {
+          email: document.getElementById('auth-email').value,
+          password: document.getElementById('auth-password').value,
+        };
+        if (authMode === 'register') {
+          body.full_name = document.getElementById('auth-name').value || 'Workspace Owner';
+          body.workspace_name = document.getElementById('auth-ws').value || undefined;
+        }
+        const data = await api(authMode === 'login' ? '/auth/login' : '/auth/register', {
+          method: 'POST', body: JSON.stringify(body),
+        });
+        token = data.access_token;
+        activeWs = data.active_workspace_id || '';
+        localStorage.setItem('lh_token', token);
+        localStorage.setItem('lh_workspace', activeWs);
+        hideAuth();
+        await bootstrap();
+      } catch (err) {
+        errEl.textContent = err.message;
+      }
     }
 
-    async function loadStats() {
-      try { updateStats(await (await fetch('/api/stats')).json()); } catch { showToast('Start the FastAPI server to load live stats.'); }
+    function logout() {
+      token = ''; activeWs = '';
+      localStorage.removeItem('lh_token');
+      localStorage.removeItem('lh_workspace');
+      showAuth();
+    }
+
+    function switchWorkspace(id) {
+      activeWs = id;
+      localStorage.setItem('lh_workspace', id);
+      switchView(currentView);
+    }
+
+    async function bootstrap() {
+      const me = await api('/auth/me');
+      currentUser = me;
+      document.getElementById('user-btn').textContent = `${me.full_name.split(' ')[0]} · Logout`;
+      const sel = document.getElementById('workspace-select');
+      sel.innerHTML = (me.workspaces || []).map(w =>
+        `<option value="${esc(w.id)}" ${w.id === activeWs ? 'selected' : ''}>${esc(w.name)} (${esc(w.role)})</option>`
+      ).join('');
+      if (!activeWs && me.workspaces && me.workspaces.length) {
+        activeWs = me.workspaces[0].id;
+        localStorage.setItem('lh_workspace', activeWs);
+      }
+      const health = await fetch('/health').then(r => r.json()).catch(() => ({ dry_run: true }));
+      document.getElementById('mode-pill').textContent = health.dry_run ? 'DRY-RUN SAFE' : 'LIVE MODE';
+      switchView(currentView);
+    }
+
+    function switchView(view) {
+      currentView = view;
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+      const loaders = {
+        overview: loadOverview,
+        discovery: loadDiscovery,
+        leads: loadLeads,
+        intelligence: loadIntelligence,
+        campaigns: loadCampaigns,
+        email: () => loadOutreach('email'),
+        whatsapp: () => loadOutreach('whatsapp'),
+        followups: loadFollowups,
+        analytics: loadAnalytics,
+        team: loadTeam,
+        integrations: loadIntegrations,
+        settings: loadSettings,
+      };
+      (loaders[view] || loadOverview)();
+    }
+
+    function barChart(items, labelKey, maxOverride) {
+      if (!items.length) return '<div class="empty">No data yet.</div>';
+      const max = maxOverride || Math.max(...items.map(i => i.count), 1);
+      return items.map(i => `
+        <div class="bar-row">
+          <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(i[labelKey])}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((i.count / max) * 100)}%"></div></div>
+          <div class="mono" style="text-align:right">${i.count}</div>
+        </div>`).join('');
+    }
+
+    async function loadOverview() {
+      const root = document.getElementById('view-root');
+      const d = await api('/analytics/overview');
+      const k = d.kpis;
+      root.innerHTML = `
+        <div class="page-head">
+          <div><h1>Overview</h1><p>Real-time workspace metrics directly from PostgreSQL/SQLite.</p></div>
+          <div class="row-actions">
+            <button class="btn" onclick="switchView('leads')">Open CRM</button>
+            <button class="btn btn-primary" onclick="switchView('discovery')">+ Discover Leads</button>
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="card"><div class="kpi-label">Total Leads</div><div class="kpi-val">${k.total_leads}</div></div>
+          <div class="card"><div class="kpi-label">Qualified Leads</div><div class="kpi-val">${k.qualified_leads}</div></div>
+          <div class="card"><div class="kpi-label">Hot Leads (80–100)</div><div class="kpi-val" style="color:var(--red)">${k.hot_leads}</div></div>
+          <div class="card"><div class="kpi-label">Pending Approvals</div><div class="kpi-val" style="color:var(--amber)">${k.pending_approvals}</div></div>
+          <div class="card"><div class="kpi-label">Active Campaigns</div><div class="kpi-val">${k.active_campaigns}</div></div>
+          <div class="card"><div class="kpi-label">Emails Sent</div><div class="kpi-val">${k.emails_sent}</div></div>
+          <div class="card"><div class="kpi-label">Replies Received</div><div class="kpi-val">${k.replies_received}</div></div>
+          <div class="card"><div class="kpi-label">Conversion Rate</div><div class="kpi-val" style="color:var(--green)">${k.conversion_rate}%</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><h3>Lead Score Tiers</h3>${barChart(d.tier_distribution, 'tier')}</div>
+          <div class="card"><h3>Source Distribution</h3>${barChart(d.source_distribution, 'source')}</div>
+        </div>
+        <div class="card">
+          <h3>Recent Activity</h3>
+          ${d.recent_activities.length ? `<div class="table-wrap"><table><thead><tr><th>Type</th><th>Description</th><th>Time</th></tr></thead><tbody>
+            ${d.recent_activities.map(a => `<tr><td><span class="badge badge-blue">${esc(a.activity_type)}</span></td><td>${esc(a.description)}</td><td class="mono">${esc((a.created_at||'').slice(0,19).replace('T',' '))}</td></tr>`).join('')}
+          </tbody></table></div>` : '<div class="empty">No activity yet. Add or discover leads to begin.</div>'}
+        </div>`;
+    }
+
+    async function loadDiscovery() {
+      const root = document.getElementById('view-root');
+      const jobs = await api('/discovery/jobs');
+      root.innerHTML = `
+        <div class="page-head"><div><h1>Lead Discovery</h1><p>Discover real B2B listings via SerpAPI Google Maps with automatic deduplication & scoring.</p></div></div>
+        <div class="card" style="margin-bottom:16px">
+          <form class="form-grid" onsubmit="runDiscovery(event)">
+            <label>Category / Niche<input id="d-cat" required placeholder="dental clinics" /></label>
+            <label>City / Location<input id="d-loc" required placeholder="Delhi" /></label>
+            <label>Country<input id="d-country" value="India" /></label>
+            <label>Website Filter<select id="d-web"><option value="any">Any</option><option value="without_website">No Website</option><option value="with_website">Has Website</option></select></label>
+            <label>Max Results<select id="d-max"><option>5</option><option selected>10</option><option>25</option><option>50</option></select></label>
+            <button type="submit" class="btn btn-primary">Search Leads</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Recent Discovery Jobs</h3>
+          ${jobs.jobs.length ? `<div class="table-wrap"><table><thead><tr><th>Query</th><th>Status</th><th>Found</th><th>Saved</th><th>Dupes</th><th>Error</th></tr></thead><tbody>
+            ${jobs.jobs.map(j => `<tr><td>${esc(j.query_params.category)} in ${esc(j.query_params.location)}</td><td><span class="badge ${j.status==='completed'?'badge-green':j.status==='failed'?'badge-hot':'badge-blue'}">${esc(j.status)}</span></td><td>${j.found_count}</td><td>${j.saved_count}</td><td>${j.duplicates_removed}</td><td style="color:var(--red)">${esc(j.error_message||'')}</td></tr>`).join('')}
+          </tbody></table></div>` : '<div class="empty">No discovery jobs run yet.</div>'}
+        </div>`;
+    }
+
+    async function runDiscovery(e) {
+      e.preventDefault();
+      try {
+        const res = await api('/discovery/search', {
+          method: 'POST',
+          body: JSON.stringify({
+            category: document.getElementById('d-cat').value,
+            location: document.getElementById('d-loc').value,
+            country: document.getElementById('d-country').value,
+            website_filter: document.getElementById('d-web').value,
+            max_results: Number(document.getElementById('d-max').value),
+          }),
+        });
+        toast(res.job.status === 'failed' ? res.job.error_message : `Saved ${res.job.saved_count} leads!`);
+        loadDiscovery();
+      } catch (err) { toast(err.message); }
     }
 
     async function loadLeads() {
-      try { renderLeads((await (await fetch('/api/leads?limit=50')).json()).leads || []); } catch { /* The empty state remains useful before the API starts. */ }
+      const root = document.getElementById('view-root');
+      const q = document.getElementById('global-search').value.trim();
+      const d = await api(`/leads?page_size=50${q ? '&search=' + encodeURIComponent(q) : ''}`);
+      root.innerHTML = `
+        <div class="page-head">
+          <div><h1>All Leads (CRM)</h1><p>${d.total} total leads in this workspace.</p></div>
+          <div class="row-actions">
+            <button class="btn" onclick="exportCsv()">Export CSV</button>
+            <button class="btn btn-primary" onclick="showAddLeadForm()">+ Add Lead</button>
+          </div>
+        </div>
+        <div id="add-lead-card" class="card hidden" style="margin-bottom:16px">
+          <form class="form-grid" onsubmit="createLead(event)">
+            <label>Business Name<input id="l-name" required /></label>
+            <label>Category<input id="l-cat" value="Restaurant" /></label>
+            <label>City<input id="l-city" /></label>
+            <label>Phone<input id="l-phone" /></label>
+            <label>Email<input id="l-email" type="email" /></label>
+            <label>Website<input id="l-web" placeholder="https://" /></label>
+            <button type="submit" class="btn btn-primary">Save Lead</button>
+          </form>
+        </div>
+        <div class="card">
+          ${d.items.length ? `<div class="table-wrap"><table><thead><tr><th>Business</th><th>Location</th><th>Contact</th><th>Website</th><th>Score</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+            ${d.items.map(l => `<tr>
+              <td><strong>${esc(l.business_name)}</strong><div style="font-size:11px;color:var(--muted)">${esc(l.category)}</div></td>
+              <td>${esc(l.city || '—')}</td>
+              <td class="mono">${esc(l.phone || '—')}<br>${esc(l.email || '')}</td>
+              <td><span class="badge badge-cold">${esc(l.website_status)}</span></td>
+              <td><span class="badge ${l.lead_tier==='HOT'?'badge-hot':l.lead_tier==='WARM'?'badge-warm':'badge-cold'}">${l.lead_tier} · ${l.lead_score}</span></td>
+              <td><select onchange="updateLeadStatus('${l.id}', this.value)" style="width:130px;padding:4px 6px">
+                ${['new','analyzed','qualified','contacted','interested','meeting_scheduled','converted','lost','do_not_contact'].map(s => `<option value="${s}" ${l.status===s?'selected':''}>${s}</option>`).join('')}
+              </select></td>
+              <td class="row-actions">
+                <button class="btn btn-sm" onclick="analyzeLead('${l.id}')">AI Audit</button>
+                <button class="btn btn-sm" onclick="genDraft('${l.id}','email')">Draft Email</button>
+                <button class="btn btn-sm" onclick="genDraft('${l.id}','whatsapp')">Draft WA</button>
+                <button class="btn btn-sm btn-danger" onclick="delLead('${l.id}')">Del</button>
+              </td>
+            </tr>`).join('')}
+          </tbody></table></div>` : '<div class="empty">No leads yet. Use Lead Discovery or click + Add Lead.</div>'}
+        </div>`;
     }
 
-    $('#discover-form').addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const button = $('#search-button');
-      button.disabled = true;
-      button.textContent = 'Searching…';
-      try {
-        const response = await fetch('/api/discover', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ address: $('#address').value, niche: $('#niche').value, max_leads: Number($('#max-leads').value) }) });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.detail || 'Discovery failed');
-        renderLeads(data.leads || []);
-        await loadStats();
-        showToast(`${data.count || 0} leads added to the pipeline.`);
-      } catch (error) { showToast(error.message || 'Could not reach the discovery service. Check the API configuration.'); }
-      finally { button.disabled = false; button.textContent = 'Find leads'; }
-    });
+    function showAddLeadForm() { document.getElementById('add-lead-card').classList.toggle('hidden'); }
+    async function createLead(e) {
+      e.preventDefault();
+      await api('/leads', { method: 'POST', body: JSON.stringify({
+        business_name: document.getElementById('l-name').value,
+        category: document.getElementById('l-cat').value,
+        city: document.getElementById('l-city').value,
+        phone: document.getElementById('l-phone').value,
+        email: document.getElementById('l-email').value || null,
+        website_url: document.getElementById('l-web').value || null,
+      })});
+      toast('Lead created and scored.');
+      loadLeads();
+    }
+    async function updateLeadStatus(id, status) { await api(`/leads/${id}`, { method: 'PATCH', body: JSON.stringify({ status }) }); toast('Status updated.'); }
+    async function delLead(id) { await api(`/leads/${id}`, { method: 'DELETE' }); toast('Lead deleted.'); loadLeads(); }
+    async function analyzeLead(id) { const r = await api(`/ai/analyze/${id}`, { method: 'POST' }); toast(`Analyzed (${r.analysis.analysis_source}): ${r.score.tier} ${r.score.total_score}/100`); loadLeads(); }
+    async function genDraft(id, ch) { await api(`/ai/generate-outreach/${id}`, { method: 'POST', body: JSON.stringify({ channel: ch }) }); toast(`Draft created for ${ch} (pending approval).`); }
+    async function exportCsv() {
+      const csv = await api('/leads/export?format=csv');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'leadhunter-leads.csv';
+      a.click();
+    }
 
-    loadStats();
-    loadLeads();
+    async function loadIntelligence() {
+      const root = document.getElementById('view-root');
+      const d = await api('/leads?page_size=25&sort_by=lead_score');
+      root.innerHTML = `
+        <div class="page-head"><div><h1>AI Intelligence & Scoring</h1><p>Inspect explainable 0–100 lead scores and run verified website audits.</p></div></div>
+        <div class="card">${d.items.length ? `<div class="table-wrap"><table><thead><tr><th>Lead</th><th>Website Status</th><th>Score</th><th>Tier</th><th>Action</th></tr></thead><tbody>
+          ${d.items.map(l => `<tr><td><strong>${esc(l.business_name)}</strong></td><td>${esc(l.website_status)}</td><td class="mono">${l.lead_score}/100</td><td><span class="badge ${l.lead_tier==='HOT'?'badge-hot':l.lead_tier==='WARM'?'badge-warm':'badge-cold'}">${l.lead_tier}</span></td><td><button class="btn btn-sm btn-primary" onclick="runInspect('${l.id}')">Analyze & Inspect</button></td></tr>`).join('')}
+        </tbody></table></div>` : '<div class="empty">No leads available to analyze.</div>'}</div>
+        <div id="intel-detail" style="margin-top:16px"></div>`;
+    }
+
+    async function runInspect(id) {
+      const r = await api(`/ai/analyze/${id}`, { method: 'POST' });
+      const a = r.analysis, s = r.score;
+      document.getElementById('intel-detail').innerHTML = `
+        <div class="card">
+          <h3>Verified Audit & AI Findings <span class="badge badge-blue">${esc(a.analysis_source)}</span></h3>
+          <p>${esc(a.business_overview)}</p>
+          <div class="grid-2">
+            <div><strong>Weaknesses</strong><ul>${a.weaknesses.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>None noted</li>'}</ul></div>
+            <div><strong>Opportunities</strong><ul>${a.opportunities.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>None noted</li>'}</ul></div>
+          </div>
+          <p><strong>Recommended Next Action:</strong> ${esc(s.suggested_next_action)}</p>
+          <p class="mono" style="color:var(--muted)">${esc(s.reason_summary)}</p>
+        </div>`;
+    }
+
+    async function loadCampaigns() {
+      const root = document.getElementById('view-root');
+      const d = await api('/campaigns');
+      root.innerHTML = `
+        <div class="page-head"><div><h1>Campaigns</h1><p>Organize multi-channel outreach with real measurable metrics.</p></div></div>
+        <div class="card" style="margin-bottom:16px">
+          <form class="form-grid" onsubmit="createCampaign(event)">
+            <label>Campaign Name<input id="c-name" required placeholder="Delhi Clinics Q1" /></label>
+            <label>Objective<input id="c-obj" placeholder="Website redesign outreach" /></label>
+            <button type="submit" class="btn btn-primary">+ Create Campaign</button>
+          </form>
+        </div>
+        <div class="card">${d.campaigns.length ? `<div class="table-wrap"><table><thead><tr><th>Name</th><th>Status</th><th>Prospects</th><th>Approved</th><th>Sent</th><th>Actions</th></tr></thead><tbody>
+          ${d.campaigns.map(c => `<tr><td><strong>${esc(c.name)}</strong><div style="font-size:11px;color:var(--muted)">${esc(c.objective)}</div></td><td><span class="badge badge-blue">${esc(c.status)}</span></td><td>${c.metrics.total_prospects}</td><td>${c.metrics.approved_messages}</td><td>${c.metrics.sent_messages}</td><td class="row-actions">
+            <button class="btn btn-sm" onclick="setCampStatus('${c.id}','active')">Activate</button>
+            <button class="btn btn-sm" onclick="setCampStatus('${c.id}','paused')">Pause</button>
+            <button class="btn btn-sm" onclick="dupCamp('${c.id}')">Duplicate</button>
+          </td></tr>`).join('')}
+        </tbody></table></div>` : '<div class="empty">No campaigns yet.</div>'}</div>`;
+    }
+    async function createCampaign(e) { e.preventDefault(); await api('/campaigns', { method:'POST', body: JSON.stringify({ name: document.getElementById('c-name').value, objective: document.getElementById('c-obj').value }) }); toast('Campaign created.'); loadCampaigns(); }
+    async function setCampStatus(id, status) { await api(`/campaigns/${id}`, { method:'PATCH', body: JSON.stringify({ status }) }); toast(`Campaign ${status}.`); loadCampaigns(); }
+    async function dupCamp(id) { await api(`/campaigns/${id}/duplicate`, { method:'POST' }); toast('Campaign duplicated.'); loadCampaigns(); }
+
+    async function loadOutreach(channel) {
+      const root = document.getElementById('view-root');
+      const d = await api(`/outreach/messages?channel=${channel}`);
+      const title = channel === 'email' ? 'Email Outreach' : 'WhatsApp Outreach';
+      root.innerHTML = `
+        <div class="page-head"><div><h1>${title}</h1><p>Human approval is mandatory before any outbound message can be sent.</p></div></div>
+        <div class="card">${d.messages.length ? `<div class="table-wrap"><table><thead><tr><th>Lead</th><th>Message Preview</th><th>Approval</th><th>Delivery</th><th>Actions</th></tr></thead><tbody>
+          ${d.messages.map(m => `<tr>
+            <td><strong>${esc(m.lead_name)}</strong><div class="mono">${esc(m.recipient||'—')}</div></td>
+            <td>${m.subject ? `<strong>${esc(m.subject)}</strong><br>` : ''}<div style="max-width:380px;white-space:pre-wrap;font-size:12px;color:var(--muted)">${esc(m.body)}</div></td>
+            <td><span class="badge ${m.approval_status==='approved'?'badge-green':m.approval_status==='rejected'?'badge-hot':'badge-warm'}">${esc(m.approval_status)}</span></td>
+            <td><span class="badge badge-cold">${esc(m.delivery_status)}</span></td>
+            <td class="row-actions">
+              ${m.approval_status!=='approved' ? `<button class="btn btn-sm btn-success" onclick="approveMsg('${m.id}','${channel}')">Approve</button><button class="btn btn-sm btn-danger" onclick="rejectMsg('${m.id}','${channel}')">Reject</button>` : `<button class="btn btn-sm btn-primary" onclick="sendMsg('${m.id}','${channel}')">Send</button>`}
+            </td>
+          </tr>`).join('')}
+        </tbody></table></div>` : `<div class="empty">No ${channel} messages yet. Generate a draft from the CRM view.</div>`}</div>`;
+    }
+    async function approveMsg(id, ch) { await api(`/outreach/approve/${id}`, { method:'POST' }); toast('Message approved.'); loadOutreach(ch); }
+    async function rejectMsg(id, ch) { await api(`/outreach/reject/${id}`, { method:'POST', body: JSON.stringify({ reason: 'Rejected in UI' }) }); toast('Message rejected.'); loadOutreach(ch); }
+    async function sendMsg(id, ch) { await api(`/outreach/send/${id}`, { method:'POST' }); toast('Send executed.'); loadOutreach(ch); }
+
+    async function loadFollowups() {
+      const root = document.getElementById('view-root');
+      const d = await api('/followups');
+      root.innerHTML = `
+        <div class="page-head"><div><h1>Follow-ups</h1><p>Scheduled sequences managed by Celery Beat & Redis with suppression enforcement.</p></div></div>
+        <div class="card">${d.followups.length ? `<div class="table-wrap"><table><thead><tr><th>Lead</th><th>Step</th><th>Channel</th><th>Scheduled</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+          ${d.followups.map(f => `<tr><td>${esc(f.lead_name)}</td><td>#${f.step_number}</td><td>${esc(f.channel)}</td><td class="mono">${esc((f.scheduled_at||'').slice(0,16).replace('T',' '))}</td><td><span class="badge badge-blue">${esc(f.status)}</span></td><td class="row-actions">
+            <button class="btn btn-sm" onclick="fuStatus('${f.id}','paused')">Pause</button>
+            <button class="btn btn-sm btn-danger" onclick="fuStatus('${f.id}','cancelled')">Cancel</button>
+          </td></tr>`).join('')}
+        </tbody></table></div>` : '<div class="empty">No follow-ups scheduled yet.</div>'}</div>`;
+    }
+    async function fuStatus(id, status) { await api(`/followups/${id}`, { method:'PATCH', body: JSON.stringify({ status }) }); toast(`Follow-up ${status}.`); loadFollowups(); }
+
+    async function loadAnalytics() {
+      const root = document.getElementById('view-root');
+      const [ov, cp] = await Promise.all([api('/analytics/overview'), api('/analytics/campaigns')]);
+      root.innerHTML = `
+        <div class="page-head"><div><h1>Analytics & Reporting</h1><p>Live workspace performance with zero hardcoded numbers.</p></div></div>
+        <div class="grid-2">
+          <div class="card"><h3>Industry Breakdown</h3>${barChart(ov.industry_distribution, 'industry')}</div>
+          <div class="card"><h3>Status Funnel</h3>${barChart(ov.status_distribution, 'status')}</div>
+        </div>
+        <div class="card"><h3>Campaign Performance</h3>${cp.campaigns.length ? `<div class="table-wrap"><table><thead><tr><th>Campaign</th><th>Status</th><th>Total Messages</th><th>Approved</th><th>Sent</th><th>Failed</th></tr></thead><tbody>
+          ${cp.campaigns.map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.status)}</td><td>${c.total_messages}</td><td>${c.approved}</td><td>${c.sent}</td><td>${c.failed}</td></tr>`).join('')}
+        </tbody></table></div>` : '<div class="empty">No campaign metrics yet.</div>'}</div>`;
+    }
+
+    async function loadTeam() {
+      const root = document.getElementById('view-root');
+      const d = await api('/workspaces/members');
+      root.innerHTML = `
+        <div class="page-head"><div><h1>Team Management</h1><p>Workspace members and role-based access control (5-role hierarchy).</p></div></div>
+        <div class="card"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead><tbody>
+          ${d.members.map(m => `<tr><td><strong>${esc(m.full_name)}</strong></td><td class="mono">${esc(m.email)}</td><td><span class="badge badge-blue">${esc(m.role)}</span></td><td class="mono">${esc((m.joined_at||'').slice(0,10))}</td></tr>`).join('')}
+        </tbody></table></div>`;
+    }
+
+    async function loadIntegrations() {
+      const root = document.getElementById('view-root');
+      const [d, s] = await Promise.all([api('/integrations'), api('/integrations/suppressions')]);
+      const e = d.env_status;
+      root.innerHTML = `
+        <div class="page-head"><div><h1>Integrations & Compliance</h1><p>Manage provider connections and opt-out suppression lists.</p></div></div>
+        <div class="grid-4">
+          <div class="card"><div class="kpi-label">OpenRouter AI</div><div style="margin-top:8px"><span class="badge ${e.openrouter?'badge-green':'badge-warm'}">${e.openrouter?'ENV Configured':'Fallback Audit Mode'}</span></div></div>
+          <div class="card"><div class="kpi-label">SerpAPI Discovery</div><div style="margin-top:8px"><span class="badge ${e.serpapi?'badge-green':'badge-warm'}">${e.serpapi?'Configured':'Key Required'}</span></div></div>
+          <div class="card"><div class="kpi-label">Email SMTP</div><div style="margin-top:8px"><span class="badge ${e.smtp?'badge-green':'badge-warm'}">${e.smtp?'Configured':'Dry-Run Only'}</span></div></div>
+          <div class="card"><div class="kpi-label">WhatsApp Cloud API</div><div style="margin-top:8px"><span class="badge ${e.whatsapp_cloud?'badge-green':'badge-warm'}">${e.whatsapp_cloud?'Configured':'Dry-Run Only'}</span></div></div>
+        </div>
+        <div class="card">
+          <h3>Suppression / Opt-Out List</h3>
+          <form class="form-grid" style="margin:12px 0" onsubmit="addSup(event)">
+            <label>Channel<select id="sup-ch"><option value="email">email</option><option value="whatsapp">whatsapp</option><option value="all">all</option></select></label>
+            <label>Email or Phone<input id="sup-val" required placeholder="optout@example.com" /></label>
+            <label>Reason<input id="sup-reason" value="unsubscribe" /></label>
+            <button type="submit" class="btn btn-danger">Suppress</button>
+          </form>
+          ${s.suppressions.length ? `<table><thead><tr><th>Channel</th><th>Value</th><th>Reason</th></tr></thead><tbody>${s.suppressions.map(r=>`<tr><td>${esc(r.channel)}</td><td class="mono">${esc(r.value)}</td><td>${esc(r.reason)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">No suppressed contacts.</div>'}
+        </div>`;
+    }
+    async function addSup(e) { e.preventDefault(); await api('/integrations/suppressions', { method:'POST', body: JSON.stringify({ channel: document.getElementById('sup-ch').value, value: document.getElementById('sup-val').value, reason: document.getElementById('sup-reason').value }) }); toast('Suppression added.'); loadIntegrations(); }
+
+    async function loadSettings() {
+      const root = document.getElementById('view-root');
+      const w = await api('/workspaces/current');
+      root.innerHTML = `
+        <div class="page-head"><div><h1>Workspace Settings</h1><p>Configure AI model, timezone, retention policy, and scoring weights.</p></div></div>
+        <div class="card">
+          <form style="display:grid;gap:14px;max-width:520px" onsubmit="saveSettings(event)">
+            <label>Workspace Name<input id="ws-name" value="${esc(w.name)}" required /></label>
+            <label>Timezone<input id="ws-tz" value="${esc(w.timezone)}" required /></label>
+            <label>Default OpenRouter Model<input id="ws-model" value="${esc(w.default_ai_model)}" required /></label>
+            <label>Data Retention (Days)<input id="ws-ret" type="number" min="7" max="3650" value="${w.data_retention_days}" /></label>
+            <button type="submit" class="btn btn-primary" style="width:fit-content">Save Settings</button>
+          </form>
+        </div>`;
+    }
+    async function saveSettings(e) {
+      e.preventDefault();
+      await api('/workspaces/current', { method:'PATCH', body: JSON.stringify({
+        name: document.getElementById('ws-name').value,
+        timezone: document.getElementById('ws-tz').value,
+        default_ai_model: document.getElementById('ws-model').value,
+        data_retention_days: Number(document.getElementById('ws-ret').value),
+      })});
+      toast('Workspace settings saved.');
+    }
+
+    if (token) {
+      bootstrap().catch(() => showAuth());
+    } else {
+      showAuth();
+    }
   </script>
 </body>
 </html>

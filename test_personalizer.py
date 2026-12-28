@@ -8,8 +8,8 @@ from unittest.mock import MagicMock, patch
 from config import config
 
 def test():
-    # Mock API Key
-    config.ANTHROPIC_API_KEY = "sk-ant-mock-key-123"
+    # Mock OpenRouter API Key
+    config.OPENROUTER_API_KEY = "sk-or-mock-key-123"
 
     # Reset DB
     if os.path.exists("leadhunter.db"):
@@ -56,30 +56,26 @@ def test():
 
     print("--- Running AI Personalization ---")
 
-    # Mocking Anthropic API
-    with patch('ai.personalizer.Anthropic') as MockAnthropic:
-        mock_client = MagicMock()
-        MockAnthropic.return_value = mock_client
+    mock_responses = [
+        json.dumps({
+            "email_subject": "Grow Royal Palace online",
+            "email_body": "Namaste! I noticed Royal Palace in Vadodara has a great reputation. Customers are searching for you online! I've created a demo of how your site could look: {{DEMO_URL}}",
+            "whatsapp_message": "Hi! I love what you're doing with Royal Palace. Noticed you don't have a website yet—would you like to see a quick demo? {{DEMO_URL}}"
+        }),
+        json.dumps({
+            "email_subject": "Upgrade Urban Cafe's Web Presence",
+            "email_body": "Hello! I see you're very active on Instagram. A professional website would help your customers in Vadodara find your menu and book tables faster. Check out this concept: {{DEMO_URL}}",
+            "whatsapp_message": "Hey! Your Instagram looks amazing. A dedicated website could turn followers into customers. Interested in seeing a demo? {{DEMO_URL}}"
+        }),
+        json.dumps({
+            "email_subject": "Elite Clinic Website Issue",
+            "email_body": "Hello. I tried visiting the Elite Clinic website and noticed it seems to be down. I've drafted a modern replacement for you to review: {{DEMO_URL}}",
+            "whatsapp_message": "Hi there! Noticed the Elite Clinic site is down. I've drafted a modern replacement: {{DEMO_URL}}. Shall we chat?"
+        })
+    ]
 
-        mock_responses = [
-            MagicMock(content=[MagicMock(text=json.dumps({
-                "email_subject": "Grow Royal Palace online 🚀",
-                "email_body": "Namaste! I noticed Royal Palace in Vadodara has a great reputation. It's a shame you don't have a website yet. Customers are searching for you online! I've created a demo of how your site could look: {{DEMO_URL}}",
-                "whatsapp_message": "Hi! I love what you're doing with Royal Palace. Noticed you don't have a website yet—would you like to see a quick demo of how one could grow your business? {{DEMO_URL}}"
-            }))]),
-            MagicMock(content=[MagicMock(text=json.dumps({
-                "email_subject": "Upgrade Urban Cafe's Web Presence",
-                "email_body": "Hello! I see you're very active on Instagram, which is great! However, a professional website would help your customers in Vadodara find your menu and book tables faster. Check out this concept: {{DEMO_URL}}",
-                "whatsapp_message": "Hey! Your Instagram looks amazing. A dedicated website could turn those followers into more customers. Interested in seeing a demo? {{DEMO_URL}}"
-            }))]),
-            MagicMock(content=[MagicMock(text=json.dumps({
-                "email_subject": "Urgent: Elite Clinic Website Issue",
-                "email_body": "Hello. I was trying to visit the Elite Clinic website but noticed it seems to be down. This might be costing you patients. I've designed a fresh, modern version for you: {{DEMO_URL}}",
-                "whatsapp_message": "Hi there! Noticed the Elite Clinic site is down. I've already drafted a modern replacement for you to check out: {{DEMO_URL}}. Shall we chat?"
-            }))])
-        ]
-        mock_client.messages.create.side_effect = mock_responses
-
+    # Mocking OpenRouter API helper directly
+    with patch('ai.personalizer.call_openrouter', side_effect=mock_responses):
         personalizer.personalize_qualified_leads()
 
     print("\n--- Generated Messages ---")
