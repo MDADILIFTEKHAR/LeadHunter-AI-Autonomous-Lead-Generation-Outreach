@@ -30,4 +30,4 @@ jobs:
           DATABASE_URL: sqlite:///./test_ci.db
           JWT_SECRET_KEY: ci-test-secret-key-not-for-production
           DRY_RUN: "true"
-        run: pytest tests/ test_personalizer.py -q
+        run: python -m pytest tests/ test_personalizer.py -q
