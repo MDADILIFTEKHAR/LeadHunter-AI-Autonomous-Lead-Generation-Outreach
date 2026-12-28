@@ -1,0 +1,33 @@
+name: LeadHunter AI CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Syntax check
+        run: python -m compileall -q backend ai approval app_logging demo discovery followup outreach processing utils main.py config.py database.py models.py
+
+      - name: Run pytest suite
+        env:
+          DATABASE_URL: sqlite:///./test_ci.db
+          JWT_SECRET_KEY: ci-test-secret-key-not-for-production
+          DRY_RUN: "true"
+        run: python -m pytest tests/ test_personalizer.py -q

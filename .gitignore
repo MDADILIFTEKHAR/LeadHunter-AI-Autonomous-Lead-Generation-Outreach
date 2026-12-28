@@ -1,5 +1,7 @@
 # Secrets and local configuration
 .env
+.env.local
+.env.*.local
 credentials.json
 *.pem
 *.key
@@ -9,6 +11,7 @@ credentials.json
 *.sqlite
 *.sqlite3
 *.log
+dump.rdb
 
 # Python artifacts
 __pycache__/
@@ -17,6 +20,12 @@ __pycache__/
 .venv/
 venv/
 env/
+
+# Frontend artifacts
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+node_modules/
 
 # Local tool/editor files
 .vscode/

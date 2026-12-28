@@ -5,15 +5,17 @@ from database import get_connection, save_lead
 from models import Lead, LeadStatus
 from utils.logger import logger
 from utils.error_handler import error_handler
+from datetime import datetime
 from outreach.rate_limiter import limiter
 
 def verify_demo_url(url: str) -> bool:
-    if not url: return False
+    if not url:
+        return False
     try:
         with httpx.Client(timeout=5.0) as client:
             response = client.get(url)
             return response.status_code == 200
-    except:
+    except Exception:
         return False
 
 def send_whatsapp():
@@ -84,6 +86,8 @@ def send_whatsapp():
         try:
             if error_handler.retry_with_backoff(do_send, lead.lead_id):
                 lead.whatsapp_status = "SENT"
+                lead.status = LeadStatus.SENT
+                lead.last_contacted_at = datetime.now().isoformat()
                 limiter.mark_whatsapp_sent()
                 logger.info(f"WhatsApp successfully sent to {lead.business_name}")
         except Exception as e:

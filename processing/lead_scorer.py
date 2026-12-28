@@ -70,7 +70,7 @@ def calculate_lead_score(lead: Lead) -> tuple[int, List[str]]:
         except json.JSONDecodeError:
             pass
 
-    return score, reasons
+    return min(score, 100), reasons
 
 def assign_tier(score: int) -> str:
     if score >= 70:
